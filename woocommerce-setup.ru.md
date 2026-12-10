@@ -6,38 +6,6 @@ Eto rukovodstvo provedet vas cherez vse, shag za shagom. Nikakikh tekhnicheskikh
 
 Esli gde-to zastryanete, napishite nam: **support@oglasino.com**.
 
-## Soderzhanie
-
-- [Kak podklyuchit vash magazin WooCommerce k Oglasino](#kak-podklyuchit-vash-magazin-woocommerce-k-oglasino)
-  - [Soderzhanie](#soderzhanie)
-  - [Chto takoe import magazina?](#chto-takoe-import-magazina)
-  - [Pered nachalom](#pered-nachalom)
-  - [Bystryy start](#bystryy-start)
-  - [Shag 1: Podgotovte vash magazin WooCommerce](#shag-1-podgotovte-vash-magazin-woocommerce)
-    - [Sozdayte teg](#sozdayte-teg)
-    - [Postavte teg na tovary](#postavte-teg-na-tovary)
-    - [Sozdayte API-klyuch](#sozdayte-api-klyuch)
-  - [Shag 2: Podklyuchite magazin na Oglasino](#shag-2-podklyuchite-magazin-na-oglasino)
-    - [Vyberite platformu](#vyberite-platformu)
-    - [Podklyuchite vash magazin](#podklyuchite-vash-magazin)
-    - [Sayty i tegi](#sayty-i-tegi)
-    - [Sopostavlenie kategoriy](#sopostavlenie-kategoriy)
-    - [Filtry](#filtry)
-    - [Proverte i otpravte](#proverte-i-otpravte)
-  - [Shag 3: Proverka](#shag-3-proverka)
-  - [Shag 4: Opublikuyte vashi tovary](#shag-4-opublikuyte-vashi-tovary)
-  - [Kak rabotaet sinkhronizatsiya](#kak-rabotaet-sinkhronizatsiya)
-  - [Dobavlenie novykh tovarov pozzhe](#dobavlenie-novykh-tovarov-pozzhe)
-  - [Upravlenie obyavleniyami](#upravlenie-obyavleniyami)
-  - [Smena kategorii](#smena-kategorii)
-  - [Filtry](#filtry-1)
-  - [Esli chto-to otkloneno](#esli-chto-to-otkloneno)
-  - [Perenos tovara na drugoy marketpleys](#perenos-tovara-na-drugoy-marketpleys)
-  - [Tegi: vse pravila](#tegi-vse-pravila)
-  - [Pauza ili zakrytie podklyucheniya](#pauza-ili-zakrytie-podklyucheniya)
-  - [Limity i pravila](#limity-i-pravila)
-  - [Nuzhna pomoshch?](#nuzhna-pomoshch)
-
 ## Chto takoe import magazina?
 
 Import magazina soedinyaet vash magazin WooCommerce s Oglasino. Vot vsya ideya v chetyrekh predlozheniyakh:

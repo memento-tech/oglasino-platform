@@ -6,27 +6,6 @@ Ovaj vodič te vodi kroz sve, korak po korak. Ne treba ti nikakvo tehničko znan
 
 Ako negdje zapneš, piši nam: **support@oglasino.com**.
 
-## Sadržaj
-
-- [Šta je uvoz prodavnice?](#šta-je-uvoz-prodavnice)
-- [Prije nego što počneš](#prije-nego-što-počneš)
-- [Brzi početak](#brzi-početak)
-- [Korak 1: Pripremi svoju WooCommerce prodavnicu](#korak-1-pripremi-svoju-woocommerce-prodavnicu)
-- [Korak 2: Poveži prodavnicu na Oglasinu](#korak-2-poveži-prodavnicu-na-oglasinu)
-- [Korak 3: Pregled](#korak-3-pregled)
-- [Korak 4: Objavi svoje proizvode](#korak-4-objavi-svoje-proizvode)
-- [Kako radi sinhronizacija](#kako-radi-sinhronizacija)
-- [Dodavanje novih proizvoda kasnije](#dodavanje-novih-proizvoda-kasnije)
-- [Upravljanje oglasima](#upravljanje-oglasima)
-- [Promjena kategorije](#promjena-kategorije)
-- [Filteri](#filteri)
-- [Kada nešto bude odbijeno](#kada-nešto-bude-odbijeno)
-- [Premještanje proizvoda na drugo tržište](#premještanje-proizvoda-na-drugo-tržište)
-- [Oznake: sva pravila](#oznake-sva-pravila)
-- [Pauziranje ili zatvaranje veze](#pauziranje-ili-zatvaranje-veze)
-- [Ograničenja i pravila](#ograničenja-i-pravila)
-- [Treba ti pomoć?](#treba-ti-pomoć)
-
 ## Šta je uvoz prodavnice?
 
 Uvoz prodavnice povezuje tvoju WooCommerce prodavnicu sa Oglasinom. Evo cijele ideje u četiri rečenice:

@@ -6,27 +6,6 @@ This guide walks you through everything, step by step. You don't need any techni
 
 If you get stuck at any point, write to us: **support@oglasino.com**.
 
-## Contents
-
-- [What is Shop Import?](#what-is-shop-import)
-- [Before you start](#before-you-start)
-- [Quick start](#quick-start)
-- [Step 1: Prepare your WooCommerce store](#step-1-prepare-your-woocommerce-store)
-- [Step 2: Connect your store on Oglasino](#step-2-connect-your-store-on-oglasino)
-- [Step 3: The review](#step-3-the-review)
-- [Step 4: Publish your products](#step-4-publish-your-products)
-- [How syncing works](#how-syncing-works)
-- [Adding new products later](#adding-new-products-later)
-- [Managing your listings](#managing-your-listings)
-- [Changing a category](#changing-a-category)
-- [Filters](#filters)
-- [When something is denied](#when-something-is-denied)
-- [Moving a product to another marketplace](#moving-a-product-to-another-marketplace)
-- [Tags: the complete rules](#tags-the-complete-rules)
-- [Pausing or closing your connection](#pausing-or-closing-your-connection)
-- [Limits and rules](#limits-and-rules)
-- [Need help?](#need-help)
-
 ## What is Shop Import?
 
 Shop Import connects your WooCommerce store to Oglasino. Here is the whole idea in four sentences:
