@@ -1,8 +1,8 @@
 # Politika privatnosti — Oglasino
 
-**Poslednje ažuriranje:** 19.11.2026.
+**Poslednje ažuriranje:** 09.12.2026.
 
-**Šta je izmenjeno u ovoj verziji.** Vaš sadržaj u promociji Oglasina: vaše javne oglase, javne podatke o vama kao prodavcu i vaše odobrene recenzije sada možemo prikazivati kada promovišemo Oglasino i ono što se na njemu nudi, na platformi i van nje — na primer na društvenim mrežama i u reklamama. Vaše poruke, porudžbine, broj telefona i imejl adresa nikada se za to ne koriste. Ovo možete isključiti u svako doba tako što ćete pisati na support@oglasino.com (Uslovi 7, 7.2 i 7.3; Politika privatnosti 2.19, 3, 4, 5, 6, 8.1 i 9).
+**Šta je izmenjeno u ovoj verziji.** Vaš sadržaj u promociji Oglasina: vaše javne oglase, javne podatke o vama kao prodavcu i vaše odobrene recenzije sada možemo prikazivati kada promovišemo Oglasino i ono što se na njemu nudi, na platformi i van nje — na primer na društvenim mrežama i u reklamama. Vaše poruke, porudžbine, broj telefona i imejl adresa nikada se za to ne koriste. Ovo možete isključiti u svako doba tako što ćete pisati na support@oglasino.com (Uslovi 7, 7.2 i 7.3; Politika privatnosti 2.19, 3, 4, 5, 6, 8.1 i 9). Ispravili smo i rok čuvanja zapisa za ograničavanje učestalosti zahteva: najduže 2 sata, a ne približno 30 minuta (Politika privatnosti 2.12 i 8.2). Veb-prodavnice: veb-prodavnicu sada može da poveže i fizičko lice, a ne samo trgovac (Uslovi 4 i 10.2; Politika privatnosti 2.4).
 
 **Šta je izmenjeno 19.11.2026.** Korpa i porudžbine: vaši oglasi sada mogu primati porudžbine, osim ako to ne isključite (Uslovi 6.6; Politika privatnosti 2.18 i 8.8). Status prodavca, trgovac ili fizičko lice (Uslovi 3, 4 i 10.2; Politika privatnosti 2.2 i 2.10). Verifikacija brojeva telefona i firmi, uključujući kodove koji se šalju preko Telegrama, WhatsApp-a ili SMS-om, zavisno od toga šta u tom trenutku nudimo (Uslovi 5.1; Politika privatnosti 2.2, 4 i 5). Povezane veb-prodavnice (Uslovi 6.5; Politika privatnosti 2.17). Redosled rezultata, oznake na recenzijama i prijave nezakonitog sadržaja (Uslovi 3, 8 i 9). Šta se ne sme oglašavati (Uslovi 6.2). Prenos podataka u inostranstvo (Politika privatnosti 5). Kako tražimo da prihvatite izmene (Uslovi 16; Politika privatnosti 2.1 i 12). Prijavljivanje putem Apple naloga (Politika privatnosti 2.1). Grad za svaki oglas (Politika privatnosti 2.3).
 
@@ -86,7 +86,7 @@ Kada kreirate oglas, prikupljamo i čuvamo:
 - **Kategorija i potkategorija** — izabrane iz fiksne taksonomije.
 - **Atributi specifični za kategoriju** — strukturirana polja koja se razlikuju po kategoriji (na primer, veličina, boja, godina za odgovarajuće kategorije).
 - **Fotografije** — slike koje otpremate, sačuvane na Cloudflare R2 (vidi odeljak 4 o trećim stranama). Fotografije mogu sadržati skrivene metapodatke koje dodaje vaš fotoaparat — na primer, vreme snimanja i, ako je uključeno na vašem uređaju, lokaciju. Trenutno ne uklanjamo te metapodatke iz otpremljenih slika, pa proverite podešavanja kamere na svom uređaju ako ne želite da budu uključeni u fotografije koje objavljujete.
-- **Status oglasa** — da li je oglas aktivan, neaktivan, uklonjen itd., i razlog zbog kog je neaktivan. Ako se ne izjasnite o statusu prodavca u roku od 30 dana od prvog podsetnika (vidi odeljak 2.2), vaši oglasi se deaktiviraju sa razlogom „status prodavca nije naveden”; ako ste povezali veb-prodavnicu (odeljak 2.17), njena sinhronizacija se pauzira, a njeni uvezeni oglasi se sakrivaju. Kada se izjasnite, oglase možete ponovo aktivirati; uvezeni oglasi vraćaju se pri sledećoj sinhronizaciji nakon što se izjasnite kao trgovac.
+- **Status oglasa** — da li je oglas aktivan, neaktivan, uklonjen itd., i razlog zbog kog je neaktivan. Ako se ne izjasnite o statusu prodavca u roku od 30 dana od prvog podsetnika (vidi odeljak 2.2), vaši oglasi se deaktiviraju sa razlogom „status prodavca nije naveden”; ako ste povezali veb-prodavnicu (odeljak 2.17), njena sinhronizacija se pauzira, a njeni uvezeni oglasi se sakrivaju. Kada se izjasnite, oglase možete ponovo aktivirati; uvezeni oglasi vraćaju se pri sledećoj sinhronizaciji nakon što se izjasnite.
 - **Podaci o prodavcu na oglasu** — na stranici oglasa prikazujemo vaš status prodavca i, ako ste trgovac, podatke o firmi iz odeljka 2.2, uz obaveštenje kupcima da li se na kupovinu primenjuju prava potrošača.
 - **Brojači** — broj pregleda i broj dodavanja u omiljeno za svaki oglas. Sačuvani brojači su anonimne ukupne vrednosti. Da bismo svaki pregled računali samo jednom, čuvamo kratkotrajan tehnički zapis koji povezuje oglas sa identifikatorom vašeg uređaja ili IP adresom najduže 12 sati, nakon čega se automatski briše; ne pravimo istoriju oglasa koje ste pregledali. Odvojeno od toga, ako ste pristali na analitiku, vaša aktivnost pregledanja deo je analitike opisane u odeljku 2.14.
 
@@ -193,7 +193,7 @@ Svi imejlovi koje danas šaljemo neophodni su za vaše korišćenje platforme �
 
 Da bismo održavali platformu funkcionalnom, bezbednom i otpornom na zloupotrebe, obrađujemo:
 
-- **IP adresa** — u tri kratkotrajna tehnička zapisa: zapisu za ograničavanje učestalosti zahteva u našem Redis kešu, koji se čuva približno 30 minuta, i zapisu za sprečavanje dvostrukog brojanja pregleda opisanom u odeljku 2.4, koji se čuva najduže 12 sati, kao i, kada zatražite kod za verifikaciju, u dnevnom brojaču po IP adresi koji se čuva do kraja tog dana (UTC). Zapisi o IP adresi vezuju se za vaš nalog kada ste prijavljeni.
+- **IP adresa** — u tri kratkotrajna tehnička zapisa: zapisu za ograničavanje učestalosti zahteva u našem Redis kešu, koji se čuva najduže 2 sata od vašeg poslednjeg zahteva, i zapisu za sprečavanje dvostrukog brojanja pregleda opisanom u odeljku 2.4, koji se čuva najduže 12 sati, kao i, kada zatražite kod za verifikaciju, u dnevnom brojaču po IP adresi koji se čuva do kraja tog dana (UTC). Zapisi o IP adresi vezuju se za vaš nalog kada ste prijavljeni.
 - **Aplikacioni dnevnici (logovi)** — operativni dnevnici aktivnosti na platformi, koji se koriste za otklanjanje grešaka, bezbednosni nadzor i reagovanje na incidente. Svaki zabeleženi zahtev uključuje tehničke metapodatke kao što su vaša IP adresa i, kada ste prijavljeni, identifikator vašeg naloga. Za čuvanje vidi odeljak 8.2.
 - **Kolačići** — vidi odeljak 7.
 
@@ -443,7 +443,7 @@ U budućnosti planiramo da uvedemo automatsko brisanje oglasa i poruka iz ćaska
 
 ### 8.2 IP adrese i operativni dnevnici
 
-- **IP adrese u kratkotrajnim tehničkim zapisima** čuvaju se približno 30 minuta (ograničavanje učestalosti zahteva) i najduže 12 sati (sprečavanje dvostrukog brojanja pregleda), a dnevni brojač po IP adresi, kada zatražite kod za verifikaciju, čuva se do kraja tog dana (UTC) — vidi odeljke 2.4 i 2.12.
+- **IP adrese u kratkotrajnim tehničkim zapisima** čuvaju se najduže 2 sata od vašeg poslednjeg zahteva (ograničavanje učestalosti zahteva) i najduže 12 sati (sprečavanje dvostrukog brojanja pregleda), a dnevni brojač po IP adresi, kada zatražite kod za verifikaciju, čuva se do kraja tog dana (UTC) — vidi odeljke 2.4 i 2.12.
 - **Aplikacioni dnevnici**, koji uključuju IP adrese i identifikatore naloga (vidi odeljak 2.12), čuvaju se **90 dana**, nakon čega se trajno uklanjaju.
 
 ### 8.3 Kada izbrišete svoj nalog
