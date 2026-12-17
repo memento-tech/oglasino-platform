@@ -2,7 +2,9 @@
 
 **Poslednje ažuriranje:** 09.12.2026.
 
-**Šta je izmenjeno u ovoj verziji.** Vaš sadržaj u promociji Oglasina: vaše javne oglase, javne podatke o vama kao prodavcu i vaše odobrene recenzije sada možemo prikazivati kada promovišemo Oglasino i ono što se na njemu nudi, na platformi i van nje — na primer na društvenim mrežama i u reklamama. Vaše poruke, porudžbine, broj telefona i imejl adresa nikada se za to ne koriste. Ovo možete isključiti u svako doba tako što ćete pisati na support@oglasino.com (Uslovi 7, 7.2 i 7.3; Politika privatnosti 2.19, 3, 4, 5, 6, 8.1 i 9). Veb-prodavnice: veb-prodavnicu sada može da poveže i fizičko lice, a ne samo trgovac (Uslovi 4 i 10.2; Politika privatnosti 2.4).
+**Šta je izmenjeno u ovoj verziji.** Objavljivanje na vašem Instagram nalogu: sada možete povezati svoj profesionalni Instagram nalog i objavljivati svoje oglase na njemu kao objave. Funkcija je opciona i isključena je dok je sami ne uključite. Čuvamo identifikator i korisničko ime naloga i šifrovani pristupni token, i brišemo ih kada prekinete vezu. Oglasino objavi dodaje završnu rečenicu i, osim ako ga ne isključite, svoj logo, i ne može da ukloni objavu sa Instagrama (Uslovi 6.7; Politika privatnosti 2.20, 3, 4, 5, 8.1, 8.3 i 8.7).
+
+**Šta je izmenjeno 09.12.2026.** Vaš sadržaj u promociji Oglasina: vaše javne oglase, javne podatke o vama kao prodavcu i vaše odobrene recenzije sada možemo prikazivati kada promovišemo Oglasino i ono što se na njemu nudi, na platformi i van nje — na primer na društvenim mrežama i u reklamama. Vaše poruke, porudžbine, broj telefona i imejl adresa nikada se za to ne koriste. Ovo možete isključiti u svako doba tako što ćete pisati na support@oglasino.com (Uslovi 7, 7.2 i 7.3; Politika privatnosti 2.19, 3, 4, 5, 6, 8.1 i 9). Veb-prodavnice: veb-prodavnicu sada može da poveže i fizičko lice, a ne samo trgovac (Uslovi 4 i 10.2; Politika privatnosti 2.4).
 
 **Šta je izmenjeno 19.11.2026.** Korpa i porudžbine: vaši oglasi sada mogu primati porudžbine, osim ako to ne isključite (Uslovi 6.6; Politika privatnosti 2.18 i 8.8). Status prodavca, trgovac ili fizičko lice (Uslovi 3, 4 i 10.2; Politika privatnosti 2.2 i 2.10). Verifikacija brojeva telefona i firmi, uključujući kodove koji se šalju preko Telegrama, WhatsApp-a ili SMS-om, zavisno od toga šta u tom trenutku nudimo (Uslovi 5.1; Politika privatnosti 2.2, 4 i 5). Povezane veb-prodavnice (Uslovi 6.5; Politika privatnosti 2.17). Redosled rezultata, oznake na recenzijama i prijave nezakonitog sadržaja (Uslovi 3, 8 i 9). Šta se ne sme oglašavati (Uslovi 6.2). Prenos podataka u inostranstvo (Politika privatnosti 5). Kako tražimo da prihvatite izmene (Uslovi 16; Politika privatnosti 2.1 i 12). Prijavljivanje putem Apple naloga (Politika privatnosti 2.1). Grad za svaki oglas (Politika privatnosti 2.3).
 
@@ -189,6 +191,19 @@ Na oglasima koji to nude, kupac može staviti artikle jednog ili više prodavaca
 - **Problemi.** Bilo koja strana može jednom prijaviti problem sa porudžbinom, sa stranice porudžbine (odeljak 9). Naša uloga je ograničena kako je opisano u odeljku 3.
 - **Zatvaranje naloga.** Kada je nalog zakazan za brisanje ili zabranjen, njegove otvorene porudžbine se otkazuju i druga strana se o tome obaveštava (odeljci 10.1 i 10.2).
 - **Izmene.** Korpa i porudžbine su besplatne. Možemo ih izmeniti, ograničiti ili isključiti u svako doba, uključujući i na pojedinačnom portalu.
+
+### 6.7 Objavljivanje vaših oglasa na vašem Instagram nalogu
+
+Možete povezati svoj profesionalni Instagram nalog sa Oglasinom i objavljivati svoje oglase na njemu kao objave. Funkcija je opciona. Važe sledeća pravila:
+
+- **Vaš nalog, vaše ovlašćenje.** Možete povezati samo Instagram nalog koji je vaš ili kojim ste ovlašćeni da upravljate.
+- **Objavu objavljujete vi.** Objava izlazi na vašem nalogu, po vašoj instrukciji — za svaki novi oglas, ako izaberete automatsko objavljivanje, ili kada pritisnete dugme. Za nju odgovarate tačno kao i za sam oglas (odeljak 7.2), a na nju se primenjuju i uslovi Instagrama.
+- **Šta dodajemo.** Objavu sastavljamo od vašeg oglasa: njegovih fotografija, prilagođenih formatu Instagrama, i opisa objave sa nazivom, cenom, opisom i detaljima oglasa. Dodajemo jednu završnu rečenicu koja upućuje na Oglasino i oznaku #oglasino, a na prvu fotografiju stavljamo mali logo Oglasina. Logo možete isključiti; završna rečenica i oznaka ostaju.
+- **Objavu ne možemo ukloniti.** Oglasino ne menja i ne briše objave na Instagramu. Oglas koji izmenite, deaktivirate ili izbrišete na Oglasinu — ili koji mi uklonimo — ostaje na Instagramu onakav kakav je objavljen, dok objavu tamo sami ne uklonite.
+- **Jedna objava po oglasu.** Svaki oglas može biti objavljen jednom. Oglasi uvezeni iz povezane veb-prodavnice (odeljak 6.5) se ne objavljuju. Možemo ograničiti broj objava u jednom danu.
+- **Bez garancije.** Objavljivanje zavisi od Instagrama i kompanije Meta: objava može da ne uspe ili da je Meta odbije, i ne garantujemo da će biti objavljena. Kreiranje vašeg oglasa od toga nikada ne zavisi.
+- **Prekid veze.** Objavljivanje možete isključiti ili vezu sa nalogom prekinuti u svako doba. Podaci o vezi se tada brišu kako je opisano u Politici privatnosti (odeljak 2.20). Da biste pristup Oglasina ukinuli i kod kompanije Meta, uklonite aplikaciju Oglasino u podešavanjima svog Meta poslovnog naloga.
+- **Izmene.** Funkcija je besplatna. Možemo je izmeniti, ograničiti ili isključiti u svako doba.
 
 ---
 

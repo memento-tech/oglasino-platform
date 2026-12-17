@@ -2,7 +2,9 @@
 
 **Last updated:** 09.12.2026.
 
-**What changed in this version.** Your content in Oglasino's promotion: we may now show your public listings, your public seller details and your approved reviews when we promote Oglasino and what is offered on it, on the platform and outside it — for example on social networks and in advertisements. Your messages, orders, phone number and email address are never used for this. You can opt out at any time by writing to support@oglasino.com (Terms 7, 7.2 and 7.3; Privacy Policy 2.19, 3, 4, 5, 6, 8.1 and 9). Web shops: a private person may now connect a web shop, not only a trader (Terms 4 and 10.2; Privacy Policy 2.4).
+**What changed in this version.** Posting to your Instagram account: you can now connect your own professional Instagram account and publish your listings there as posts. The feature is optional and is off until you switch it on. We store the account's identifier and username and an encrypted access token, and we delete them when you disconnect. Oglasino adds a closing line and, unless you switch it off, its logo to a post, and it cannot remove a post from Instagram (Terms 6.7; Privacy Policy 2.20, 3, 4, 5, 8.1, 8.3 and 8.7).
+
+**What changed on 09.12.2026.** Your content in Oglasino's promotion: we may now show your public listings, your public seller details and your approved reviews when we promote Oglasino and what is offered on it, on the platform and outside it — for example on social networks and in advertisements. Your messages, orders, phone number and email address are never used for this. You can opt out at any time by writing to support@oglasino.com (Terms 7, 7.2 and 7.3; Privacy Policy 2.19, 3, 4, 5, 6, 8.1 and 9). Web shops: a private person may now connect a web shop, not only a trader (Terms 4 and 10.2; Privacy Policy 2.4).
 
 **What changed on 19.11.2026.** Cart and orders: your listings can now receive orders unless you switch that off (Terms 6.6; Privacy Policy 2.18 and 8.8). Seller status, trader or private person (Terms 3, 4 and 10.2; Privacy Policy 2.2 and 2.10). Verification of phone numbers and businesses, including codes sent through Telegram, WhatsApp or by SMS, whichever of these we offer at the time (Terms 5.1; Privacy Policy 2.2, 4 and 5). Connected web shops (Terms 6.5; Privacy Policy 2.17). How results are ordered, how reviews are marked, and reports of illegal content (Terms 3, 8 and 9). What may not be listed (Terms 6.2). Transfers of data abroad (Privacy Policy 5). How we ask you to accept changes (Terms 16; Privacy Policy 2.1 and 12). Sign in with Apple (Privacy Policy 2.1). A city for each listing (Privacy Policy 2.3).
 
@@ -189,6 +191,19 @@ On listings that offer it, a buyer can put items from one or more sellers in a c
 - **Problems.** Either party can report a problem with an order once, from the order page (Section 9). Our role is limited as described in Section 3.
 - **Closing an account.** When an account is scheduled for deletion or banned, its open orders are cancelled and the other party is told (Sections 10.1 and 10.2).
 - **Changes.** The cart and orders are free of charge. We may change, limit, or switch them off at any time, including on a single portal.
+
+### 6.7 Posting your listings to your Instagram account
+
+You can connect your own professional Instagram account to Oglasino and publish your listings there as posts. The feature is optional. The following rules apply:
+
+- **Your account, your authorization.** You may only connect an Instagram account that is yours or that you are authorized to manage.
+- **You are the publisher.** A post goes out on your account, at your instruction — for every new listing if you choose automatic posting, or when you press the button. You answer for it exactly as for the listing itself (Section 7.2), and Instagram's own terms apply to it.
+- **What we add.** We build the post from your listing: its photos, fitted to Instagram's format, and a caption with the listing's name, price, description and details. We add one closing line that points to Oglasino and the tag #oglasino, and we place a small Oglasino logo on the first photo. You can switch the logo off; the closing line and the tag stay.
+- **We cannot remove a post.** Oglasino does not edit or delete posts on Instagram. A listing that you change, deactivate or delete on Oglasino — or that we remove — stays on Instagram as it was posted, until you remove the post there.
+- **One post per listing.** Each listing can be posted once. Listings imported from a connected web shop (Section 6.5) are not posted. We may limit the number of posts in a day.
+- **No guarantee.** Posting depends on Instagram and Meta: a post can fail or be refused by Meta, and we do not guarantee that it is published. Creating your listing never depends on it.
+- **Disconnecting.** You can switch posting off or disconnect your account at any time. The connection data is then deleted as described in the Privacy Policy (Section 2.20). To end Oglasino's access on Meta's side as well, remove the Oglasino app in the settings of your Meta business account.
+- **Changes.** The feature is free of charge. We may change, limit, or switch it off at any time.
 
 ---
 
