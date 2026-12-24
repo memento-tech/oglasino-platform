@@ -9,15 +9,17 @@ If you get stuck at any point, write to us: **support@oglasino.com**.
 ## What you get
 
 - One listing becomes one post on your Instagram account.
-- The post carries the listing's photos, ten at most, in the same order as in the listing. The cover photo comes first.
-- Photos are posted upright. The whole photo stays visible. The empty space around it is filled with a blurred copy of the same photo.
-- The first photo carries a small Oglasino logo. You can switch it off.
+- The post carries the listing's photos, ten at most, in the same order as in the listing. The cover photo comes first. You can also choose to post only the first photo.
+- The first photo gets an Oglasino frame with the listing's name and price. A corner of the picture shows the date of that price. You can switch the frame off.
+- The whole photo stays visible. The empty space around it is filled with a blurred copy of the same photo. Without the frame, photos are posted upright.
+- The Oglasino logo sits in the frame, before the listing's name. Without the frame it sits in a corner of the first photo. You can switch it off.
 - Under the photos is the post's text, in this order:
   1. the listing's name and price, in one row (a gift shows "Free" in place of the price),
-  2. the listing's description,
-  3. the listing's details, for example the brand or the size,
-  4. the line "Order now on oglasino.com", or "Find this listing on oglasino.com" when the listing cannot be ordered on Oglasino,
-  5. the tag #oglasino.
+  2. the listing's city, if you switched that on,
+  3. the listing's description,
+  4. the listing's details, for example the brand or the size,
+  5. the line "Order now on oglasino.com", or "Find this listing on oglasino.com" when the listing cannot be ordered on Oglasino,
+  6. the tag #oglasino.
 
 Two important things before you start:
 
@@ -88,11 +90,18 @@ After you connect, nothing is posted yet. On the same screen:
 2. Under **When to post**, choose one of two:
    - **Every new listing, automatically.** Every listing you create is posted by itself.
    - **Only with the button, listing by listing.** Only the listing you tap the button for is posted. This is the starting choice.
-3. Decide about the switch **Oglasino logo on the first photo**. It starts switched on. When you switch it off, only the logo goes. The post's text stays the same.
+3. Decide about the switch **Oglasino frame on the first photo**. It starts switched on. The first photo then gets a frame with the listing's name and price.
+4. Decide about the switch **Oglasino logo on the first photo**. It starts switched on. With the frame, the logo sits before the name. Without the frame, it sits in a corner of the photo. When you switch it off, only the logo goes.
+5. Decide about the switch **All of the listing's photos**. It starts switched on. When you switch it off, only the first photo is posted.
+6. Decide about the switch **City in the post's description**. It starts switched off. When you switch it on, the listing's city stands under the name and price.
+
+Under the settings is the **Example post**. It shows the post's picture and text, and it changes as soon as you tap a switch. The name, price and description will come from your listing.
 
 You can change all of this whenever you like.
 
 ![The Instagram screen on Oglasino after connecting](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/en/app-instagram-connected.png)
+
+![The example post on the Instagram screen](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/en/app-instagram-example.png)
 
 ## How a listing is posted
 

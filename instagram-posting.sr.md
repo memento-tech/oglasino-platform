@@ -9,15 +9,17 @@ Ako negde zapnete, pišite nam: **support@oglasino.com**.
 ## Šta dobijate
 
 - Jedan oglas postaje jedna objava na vašem Instagram nalogu.
-- Objava nosi fotografije oglasa, najviše deset, istim redom kao u oglasu. Naslovna fotografija je prva.
-- Fotografije se objavljuju uspravno. Cela fotografija ostaje vidljiva. Prazan prostor oko nje popunjava zamućena kopija iste fotografije.
-- Na prvoj fotografiji stoji mali Oglasino logo. Možete da ga isključite.
+- Objava nosi fotografije oglasa, najviše deset, istim redom kao u oglasu. Naslovna fotografija je prva. Možete da izaberete i da se objavi samo prva fotografija.
+- Prva fotografija dobija Oglasino okvir sa nazivom i cenom oglasa. U uglu slike stoji datum cene. Okvir možete da isključite.
+- Cela fotografija ostaje vidljiva. Prazan prostor oko nje popunjava zamućena kopija iste fotografije. Bez okvira fotografije se objavljuju uspravno.
+- Oglasino logo stoji u okviru, ispred naziva oglasa. Bez okvira stoji u uglu prve fotografije. Možete da ga isključite.
 - Ispod fotografija stoji tekst objave, ovim redom:
   1. naziv oglasa i cena, u jednom redu (kod poklona umesto cene piše „Besplatno“),
-  2. opis oglasa,
-  3. detalji oglasa, na primer marka ili veličina,
-  4. red „Poručite odmah na oglasino.com“, ili „Pronađite ovaj oglas na oglasino.com“ kada oglas ne može da se poruči na Oglasinu,
-  5. oznaka #oglasino.
+  2. grad oglasa, ako ste to uključili,
+  3. opis oglasa,
+  4. detalji oglasa, na primer marka ili veličina,
+  5. red „Poručite odmah na oglasino.com“, ili „Pronađite ovaj oglas na oglasino.com“ kada oglas ne može da se poruči na Oglasinu,
+  6. oznaka #oglasino.
 
 ![Primer objave na Instagramu](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/sr/instagram-post.png)
 
@@ -90,11 +92,18 @@ Posle povezivanja još se ništa ne objavljuje. Na istom ekranu:
 2. Pod **Kada objaviti** izaberite jedno od dva:
    - **Svaki novi oglas, automatski.** Svaki oglas koji postavite objavljuje se sam.
    - **Samo na dugme, oglas po oglas.** Objavljuje se samo oglas za koji dodirnete dugme. Ovo je početni izbor.
-3. Odlučite o prekidaču **Oglasino logo na prvoj fotografiji**. Na početku je uključen. Kada ga isključite, nestaje samo logo. Tekst objave ostaje isti.
+3. Odlučite o prekidaču **Oglasino okvir na prvoj fotografiji**. Na početku je uključen. Prva fotografija tada dobija okvir sa nazivom i cenom oglasa.
+4. Odlučite o prekidaču **Oglasino logo na prvoj fotografiji**. Na početku je uključen. Sa okvirom logo stoji ispred naziva. Bez okvira stoji u uglu fotografije. Kada ga isključite, nestaje samo logo.
+5. Odlučite o prekidaču **Sve fotografije oglasa**. Na početku je uključen. Kada ga isključite, objavljuje se samo prva fotografija.
+6. Odlučite o prekidaču **Grad u opisu objave**. Na početku je isključen. Kada ga uključite, grad oglasa stoji ispod naziva i cene.
+
+Ispod podešavanja stoji **Primer objave**. Pokazuje sliku i tekst objave i menja se čim dodirnete prekidač. Naziv, cena i opis biće iz vašeg oglasa.
 
 Sve ovo možete da promenite kad god želite.
 
 ![Instagram ekran na Oglasinu posle povezivanja](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/sr/app-instagram-connected.png)
+
+![Primer objave na Instagram ekranu](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/sr/app-instagram-example.png)
 
 ## Kako se oglas objavljuje
 

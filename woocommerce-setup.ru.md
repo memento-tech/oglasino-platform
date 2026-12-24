@@ -1,408 +1,423 @@
-# Kak podklyuchit vash magazin WooCommerce k Oglasino
+# Kak podklyuchit' vash magazin WooCommerce k Oglasino
 
-U vas est internet-magazin. Oglasino mozhet avtomaticheski pokazyvat vashi tovary kak obyavleniya. Vy nastraivaete odin raz, i posle etogo tseny, foto i nalichie obnovlyayutsya sami.
+U vas yest' internet-magazin. Oglasino mozhet avtomaticheski pokazyvat' vashi tovary kak obyavleniya. Vy nastraivayete odin raz, i posle etogo tseny, fotografii i ostatki obnovlyayutsya sami.
 
-Eto rukovodstvo provedet vas cherez vse, shag za shagom. Nikakikh tekhnicheskikh znaniy ne nuzhno — esli vy umeete polzovatsya admin-panelyu WooCommerce, vy spravites i s etim.
+Eto rukovodstvo provedet vas cherez vse, shag za shagom. Tekhnicheskiye znaniya ne nuzhny. Yesli vy umeyete pol'zovat'sya admin-panel'yu WooCommerce, vy spravites'.
 
-Esli gde-to zastryanete, napishite nam: **support@oglasino.com**.
+Yesli gde-to zastryanete, napishite nam: **support@oglasino.com**.
 
-## Chto takoe import magazina?
+## Chto takoye import magazina?
 
-Import magazina soedinyaet vash magazin WooCommerce s Oglasino. Vot vsya ideya v chetyrekh predlozheniyakh:
+Import magazina svyazyvayet vash magazin WooCommerce s Oglasino. Vsya ideya v chetyrekh predlozheniyakh:
 
-1. V svoem magazine vy stavite **teg** (malenkuyu metku) na kazhdyy tovar, kotoryy khotite videt na Oglasino.
-2. Oglasino schityvaet eti tovary iz vashego magazina i sozdaet iz nikh obyavleniya.
-3. S etogo momenta Oglasino regulyarno proveryaet vash magazin. Esli vy pomenyali tsenu ili foto, ili tovar raskuplen, obyavlenie obnovlyaetsya samo.
-4. Vam bolshe nikogda ne nuzhno vvodit tovary vruchnuyu.
+1. V svoyem magazine vy stavite **teg** (nebol'shuyu metku) na kazhdyy tovar, kotoryy khotite videt' na Oglasino.
+2. Oglasino chitayet eti tovary iz vashego magazina i sozdayet iz nikh obyavleniya.
+3. S etogo momenta Oglasino regulyarno proveryayet vash magazin. Yesli vy izmenite tsenu ili fotografiyu, ili tovar zakonchitsya, obyavleniye obnovitsya samo.
+4. Vam bol'she nikogda ne nuzhno vvodit' tovary vruchnuyu.
 
 Dve vazhnye veshchi pered nachalom:
 
-- **Oglasino mozhet tolko chitat vash magazin. Izmenit ego ono ne mozhet nikogda.** Vy sozdadite spetsialnyy klyuch tolko dlya chteniya ("Read"). Nichto iz togo, chto my delaem, ne mozhet tronut vash magazin.
-- **Nichto ne poyavlyaetsya na Oglasino bez vashego razresheniya.** Novye tovary snachala prokhodyat korotkuyu proverku u nashey komandy, i dazhe posle odobreniya _vy_ reshaete, kogda oni vykhodyat v prodazhu. Nikakikh syurprizov.
+- **Oglasino mozhet tol'ko chitat' vash magazin. Izmenit' yego on ne mozhet nikogda.** Vy sozdadite dlya nas spetsial'nyy klyuch s pravom "Read". Nichto iz togo, chto my delayem, ne mozhet zatronut' vash magazin.
+- **Nichto ne poyavlyayetsya na Oglasino bez vashego razresheniya.** Novye tovary snachala prokhodyat korotkuyu proverku nashey komandoy, i dazhe posle odobreniya _vy_ reshayete, kogda oni stanut vidimymi.
 
 ## Pered nachalom
 
 Vam nuzhny:
 
-- Magazin WooCommerce (WordPress), kotoryy rabotaet onlayn.
-- Admin-dostup k etomu magazinu (vy dolzhny umet otkryt ego Dashboard).
-- Okolo 15–20 minut.
-- Primernoe ponimanie, kakie tovary vy khotite na Oglasino — vse ili tolko chast.
+- Magazin WooCommerce (WordPress), kotoryy rabotayet v internete, s adresom, kotoryy nachinayetsya s `https://`.
+- Dostup administratora k etomu magazinu.
+- Akkaunt Oglasino s **podtverzhdennym adresom email**.
+- Primerno 15–20 minut.
 
-Eto vse. Gotovy? Poekhali.
+Po puti Oglasino sprosit u vas yeshche dve veshchi, yesli vy ikh yeshche ne ukazali:
+
+- **Vash status prodavtsa.** Oglasino dolzhen znat', prodayete vy kak torgovets ili kak chastnoye litso. Yesli vy yeshche ne ukazali eto, vas sprosyat pered podklyucheniyem.
+- **Vash gorod po umolchaniyu.** Obyavleniya iz vashego magazina poluchayut vash gorod po umolchaniyu. Yesli yego net, vy uvidite soobshcheniye **Ukazhite gorod po umolchaniyu**. Nazhmite **Ustanovit'/obnovit' mestopolozheniye**, vyberite gorod i prodolzhayte.
 
 ## Bystryy start
 
-Ves protsess odnim spiskom. Kazhdyy shag podrobno obyasnen nizhe.
+Ves' protsess odnim spiskom. Kazhdyy shag obyasnen nizhe.
 
-1. V WooCommerce sozdayte teg (naprimer `oglasino`).
-2. Postavte etot teg na kazhdyy tovar, kotoryy khotite na Oglasino.
-3. V WooCommerce sozdayte API-klyuch s razresheniem **Read**. Skopiruyte oba klyucha, kotorye on vydast.
-4. Na Oglasino otkroyte vashu panel i pereydite v razdel **Magazin**. Vyberite **WooCommerce**.
-5. Vvedite adres magazina i vstavte oba klyucha.
-6. Vyberite, na kakoy marketpleys idut vashi tovary, i vvedite vash teg.
-7. Sopostavte kategorii vashego magazina s kategoriyami Oglasino i nastroyte filtry.
-8. Nazhmite **Otpravit na proverku** i podozhdite — nasha komanda vse proverit.
-9. Kogda proverka zavershitsya, vy poluchite uvedomlenie. Pereydite v **Gotovo k sinkhronizatsii** i opublikuyte odobrennye tovary.
+1. V WooCommerce sozdayte teg (naprimer, `oglasino`).
+2. Postav'te etot teg na kazhdyy tovar, kotoryy khotite videt' na Oglasino.
+3. V WooCommerce sozdayte API-klyuch s pravom **Read**. Skopiruyte oba klyucha, kotorye vy poluchite.
+4. Na Oglasino otkroyte profil', vyberite **Moy magazin** i nazhmite **Podklyuchit' WooCommerce**.
+5. Vvedite adres magazina i vstav'te oba klyucha.
+6. Vvedite svoy teg.
+7. Prover'te kategoriyu, kotoruyu Oglasino predlagayet dlya kazhdoy kategorii vashego magazina, i prover'te fil'try.
+8. Nazhmite **Na proverku** i podozhdite. Nasha komanda proveryayet vse.
+9. Kogda proverka zakonchitsya, vy poluchite uvedomleniye. Otkroyte **Gotovo k sinkhronizatsii** i opublikuyte odobrennye tovary.
 
-Gotovo. S etogo momenta vash magazin i Oglasino ostayutsya sinkhronizirovannymi avtomaticheski.
+S etogo momenta vash magazin i Oglasino sinkhroniziruyutsya avtomaticheski.
 
-## Shag 1: Podgotovte vash magazin WooCommerce
+## Shag 1: Podgotov'te svoy magazin WooCommerce
 
-Vse v etom shage proiskhodit v **admin-paneli WooCommerce** — ne na Oglasino.
+Vse v etom shage proiskhodit v vashey **admin-paneli WooCommerce**, ne na Oglasino.
 
 ### Sozdayte teg
 
-Teg — eto prosto metka. Im vy govorite Oglasino "khochu _etot_ tovar na Oglasino" — importiruyutsya tolko tovary s tegom. Vse ostalnoe v vashem magazine ignoriruetsya.
+Teg — eto prosto metka. Im vy govorite: "khochu _etot_ tovar na Oglasino". Importiruyutsya tol'ko tovary s tegom. Vse ostal'noye v vashem magazine ignoriruyetsya.
 
 1. V admin-menyu WordPress pereydite v **Products → Tags**.
-2. V pole **Name** vvedite teg, kotoryy budete ispolzovat dlya Oglasino. `oglasino` — khoroshiy prostoy variant, no imya vybiraete vy. Zapomnite ego, ono ponadobitsya pozzhe.
+2. V pole **Name** vvedite teg, kotoryy budete ispol'zovat' dlya Oglasino. `oglasino` — khoroshiy prostoy variant, no nazvaniye vybirayete vy. Zapomnite yego, ono ponadobitsya pozzhe.
 3. Nazhmite **Add new tag**.
 4. Vash novyy teg poyavitsya v spiske sprava.
 
-![Sozdanie tega v WooCommerce](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/woo-product-tags-page.png)
+![Sozdaniye tega v WooCommerce](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/woo-product-tags-page.png)
 
-### Postavte teg na tovary
+### Postav'te teg na tovary
 
-Teper otmette tovary, kotorye khotite na Oglasino. Bystree vsego — pometit srazu mnogo tovarov:
+Teper' otmet'te tovary, kotorye khotite videt' na Oglasino. Bystreye vsego otmetit' srazu mnogo tovarov:
 
 1. Pereydite v **Products → All Products**.
-2. Otmette galochkoy kazhdyy tovar, kotoryy khotite na Oglasino. (Mozhno otmetit galochku na samom verkhu, chtoby vybrat vsyu stranitsu.)
+2. Postav'te galochku ryadom s kazhdym tovarom, kotoryy khotite videt' na Oglasino. Mozhno postavit' galochku v samom verkhu, chtoby vybrat' vsyu stranitsu.
 3. V vypadayushchem menyu **Bulk edit** nad spiskom vyberite **Edit** i nazhmite **Apply**.
 
-![Vybor tovarov dlya massovogo tegirovaniya](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/woo-bulk-tag-select.png)
+![Vybor tovarov dlya massovogo dobavleniya tega](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/woo-bulk-tag-select.png)
 
-4. Nad tovarami otkroetsya panel. Naydite pole **Tags**, vvedite vash teg (`oglasino`) i nazhmite **Update**.
+4. Nad tovarami otkroyetsya panel'. Naydite pole **Tags**, vvedite svoy teg (`oglasino`) i nazhmite **Update**.
 
 ![Vvod tega v paneli massovogo redaktirovaniya](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/woo-bulk-tag-apply.png)
 
-Vot i vse — eti tovary teper otmecheny dlya Oglasino.
+Eti tovary teper' otmecheny dlya Oglasino.
 
-Chtoby pometit odin tovar (naprimer novyy, kotoryy vy dobavite v sleduyushchem mesyatse): otkroyte tovar dlya redaktirovaniya, naydite blok **Product tags** sprava, vvedite teg i obnovite tovar.
+Chtoby otmetit' odin tovar, naprimer novyy, kotoryy vy dobavite v sleduyushchem mesyatse: otkroyte tovar dlya redaktirovaniya, naydite blok **Product tags** sprava, vvedite teg i obnovite tovar.
 
-![Tegirovanie odnogo tovara](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/woo-product-tag-single.png)
+![Teg na odnom tovare](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/woo-product-tag-single.png)
 
 ### Sozdayte API-klyuch
 
-API-klyuch — eto kak spetsialnyy parol. On pozvolyaet Oglasino _chitat_ tovary iz vashego magazina. Vy sozdadite ego tolko s razresheniem **Read** — eto znachit, chto Oglasino mozhet smotret, no nikogda ne mozhet nichego izmenit ili udalit v vashem magazine.
+API-klyuch — eto kak spetsial'nyy parol'. On pozvolyayet Oglasino _chitat'_ tovary iz vashego magazina. Vy sozdadite yego tol'ko s pravom **Read**. Eto znachit, chto Oglasino mozhet smotret', no nikogda ne mozhet nichego izmenit' ili udalit' v vashem magazine.
 
-Klyuch sostoit iz dvukh chastey: **Consumer key** i **Consumer secret**. Vy skopiruete oba i vstavite ikh v Oglasino na Shage 2.
+Klyuch sostoit iz dvukh chastey: **Consumer key** i **Consumer secret**. Vy skopiruyete oba i vstavite ikh na Oglasino na Shage 2.
 
 1. V admin-menyu WordPress pereydite v **WooCommerce → Settings**.
 2. Otkroyte vkladku **Advanced**.
 3. Nazhmite **REST API keys**.
 4. Nazhmite **Add key**.
 
-![Gde sozdaetsya API-klyuch](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/woo-rest-api-page.png)
+![Gde sozdayetsya API-klyuch](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/woo-rest-api-page.png)
 
 5. Zapolnite formu:
-   - **Description:** vvedite `Oglasino` (chtoby pomnit, dlya chego etot klyuch).
-   - **User:** vyberite vash admin-akkaunt.
-   - **Permissions:** vyberite **Read**. Ne "Read/Write" — tolko **Read**. Imenno eto garantiruet, chto Oglasino nikogda ne smozhet izmenit vash magazin.
+   - **Description:** vvedite `Oglasino`, chtoby pomnit', dlya chego etot klyuch.
+   - **User:** vyberite svoy akkaunt administratora.
+   - **Permissions:** vyberite **Read**. Ne "Read/Write", tol'ko **Read**. Imenno eto garantiruyet, chto Oglasino nikogda ne smozhet izmenit' vash magazin.
 6. Nazhmite **Generate API key**.
 
-![Zapolnenie formy klyucha](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/woo-api-key-form.png)
+![Zapolneniye formy klyucha](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/woo-api-key-form.png)
 
-7. Sleduyushchaya stranitsa pokazhet vashi dva klyucha: **Consumer key** (nachinaetsya s `ck_`) i **Consumer secret** (nachinaetsya s `cs_`). **Skopiruyte oba pryamo seychas** — sokhranite ikh v nadezhnom meste, naprimer v zametke na kompyutere.
+7. Sleduyushchaya stranitsa pokazhet vashi dva klyucha: **Consumer key** (nachinayetsya s `ck_`) i **Consumer secret** (nachinayetsya s `cs_`). **Skopiruyte oba pryamo seychas** i sokhranite ikh v nadezhnom meste, naprimer v zametke na komp'yutere.
 
-**Vazhno:** WooCommerce pokazyvaet sekretnyy klyuch **tolko odin raz**. Esli vy uydete so stranitsy, ne skopirovav ego, vernut ego nelzya — pridetsya udalit klyuch i sozdat novyy. Ne katastrofa, no khlopotno. Poetomu: kopiruyte oba srazu.
+**Vazhno:** WooCommerce pokazyvayet sekretnyy klyuch **tol'ko odin raz**. Yesli vy uydete so stranitsy, ne skopirovav yego, vernut' yego nel'zya. Pridetsya udalit' klyuch i sozdat' novyy. Poetomu skopiruyte oba srazu.
 
 ![Srazu skopiruyte oba klyucha](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/woo-api-key-generated.png)
 
-Vash magazin gotov. Teper — na Oglasino.
+Vash magazin gotov. Teper' na Oglasino.
 
 ## Shag 2: Podklyuchite magazin na Oglasino
 
-Voydite na Oglasino i otkroyte vashu panel. V menyu vy naydete razdel **Magazin** — eto tsentr vsego, o chem eto rukovodstvo. Vnutri: **Podklyuchenie**, **Tovary magazina**, **Novye tovary**, **Gotovo k sinkhronizatsii**, **Sopostavleniya kategoriy** i **Problemy**. Ne volnuytes, chto eto vse znachit — rukovodstvo obyasnit kazhdyy razdel.
+### Otkroyte stranitsu Moy magazin
 
-Otkroyte **Podklyuchenie**. Zapustitsya korotkiy master nastroyki. Vy mozhete ostanovitsya i vernutsya v lyuboy moment; nichego ne stanet okonchatelnym, poka vy v kontse ne nazhmete **Otpravit na proverku**. Esli khotite nachat zanovo, nazhmite **Otmenit chernovik** — dannye dostupa k magazinu iz otmenennogo chernovika nikogda ne sokhranyayutsya.
+Voydite na Oglasino, otkroyte profil' i vyberite **Moy magazin**. Eta stranitsa — otpravnaya tochka dlya vsego v etom rukovodstve.
+
+Nazhmite **Podklyuchit' WooCommerce**. Nachnetsya korotkiy master iz pyati shagov.
+
+![Moy magazin do podklyucheniya](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-shop-intro.png)
+
+Vy mozhete ostanovit'sya i vernut'sya v lyuboy moment. Nichto ne okonchatel'no, poka v kontse vy ne nazhmete **Na proverku**. Kogda vy vernetes' k nezakonchennomu chernoviku, mozhno prodolzhit' ili nazhat' **Otbrosit' chernovik** i nachat' zanovo. Pered tem kak otbrosit' chernovik, Oglasino prosit podtverzhdeniya.
 
 ### Vyberite platformu
 
-Vyberite **WooCommerce**.
+Vyberite **WooCommerce** i nazhmite **Dal'she**.
 
 ![Vybor WooCommerce](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-shop-platform.png)
 
-### Podklyuchite vash magazin
+### Podklyuchite svoy magazin
 
 Tri polya:
 
-- **URL magazina** — adres vashego magazina, nachinaetsya s `https://`. Naprimer `https://vashmagazin.com`.
-- **Consumer key** — vstavte klyuch `ck_...`, kotoryy vy skopirovali na Shage 1.
-- **Consumer secret** — vstavte klyuch `cs_...`.
+- **URL magazina**: adres vashego magazina, nachinayetsya s `https://`. Naprimer, `https://yourshop.com`.
+- **Consumer klyuch**: vstav'te klyuch `ck_...`, kotoryy vy skopirovali na Shage 1.
+- **Consumer sekret**: vstav'te klyuch `cs_...`.
 
-Polya klyuchey skryvayut to, chto vy vvodite, kak polya parolya. Nazhmite na ikonku glaza, esli khotite proverit, chto vy vstavili.
-
-Pod polyami na etom shage nakhodyatsya i pereklyuchateli vashego podklyucheniya. Vse ikh mozhno pomenyat pozzhe, tak chto ne lomayte golovu seychas:
-
-- **Avtomaticheski aktivirovat importirovannye tovary** — vklyucheno: tovary stanovyatsya vidimymi srazu posle importa. Vyklyucheno: oni prodolzhayut sinkhronizirovatsya, no ostayutsya skrytymi, poka vy sami ikh ne aktiviruete. (Eto ne to zhe samoe, chto Pauza — Pauza polnostyu ostanavlivaet sinkhronizatsiyu.)
-- **Avtopublikatsiya posle pervoy proverki** i **Avtopublikatsiya posle sleduyushchikh proverok** — vykhodyat li odobrennye tovary v prodazhu sami posle proverki ili zhdut vas. Podrobno v [Shage 4](#shag-4-opublikuyte-vashi-tovary).
-- **Interval sinkhronizatsii (minuty)** — kak chasto my proveryaem izmeneniya v vashem magazine. Nachinaetsya s 360 (kazhdye 6 chasov); minimum — 60.
+Dva polya dlya klyuchey pokazyvayut tochki vmesto togo, chto vy vstavili. Nazhmite na znachok glaza (**Pokazhi znacheniye**), yesli khotite proverit'.
 
 ![Vvod adresa magazina i klyuchey](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-wizard-credentials.png)
 
-Kogda vy prodolzhite, Oglasino podklyuchitsya k vashemu magazinu i vse proverit — vy uvidite soobshchenie o proverke. Esli chto-to ne tak, vy poluchite ponyatnoe soobshchenie. Dva samykh chastykh:
+Pod polyami, v tom zhe shage, nakhodyatsya pereklyuchateli vashego podklyucheniya. Vse ikh mozhno izmenit' pozzhe, poetomu ne zaderzhivaytes' zdes' nadolgo:
 
-- _"Magazin otklonil vashi API-klyuchi."_ — Proverte, chto vy vstavili oba klyucha polnostyu i chto u klyucha razreshenie **Read**.
-- _"My ne mozhem svyazatsya s vashim magazinom."_ — Proverte adres i to, chto vash sayt deystvitelno rabotaet.
+- **Avtomaticheski aktivirovat' importirovannye tovary**. Vklyucheno: tovary stanovyatsya vidimymi srazu posle importa. Vyklyucheno: tovary prodolzhayut sinkhronizirovat'sya, no ostayutsya skrytymi, poka vy ikh ne aktiviruyete. Eto ne to zhe samoye, chto Pauza, kotoraya polnost'yu ostanavlivayet sinkhronizatsiyu.
+- **Avtomaticheskaya publikatsiya posle pervoy proverki** i **Avtomaticheskaya publikatsiya posle posleduyushchikh proverok**: stanovyatsya li odobrennye tovary vidimymi sami posle proverki ili zhdut vas. Ikh obyasnyayet Shag 4.
+- **Interval sinkhronizatsii (minuty)**: kak chasto my proveryayem izmeneniya v vashem magazine. Nachal'noye znacheniye — 360, to yest' kazhdye 6 chasov. Minimum — 60; men'sheye chislo podnimayetsya do 60.
 
-### Sayty i tegi
+![Pereklyuchateli i interval sinkhronizatsii](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-wizard-switches.png)
 
-U Oglasino bolshe odnogo marketpleysa — obshchiy marketpleys i moto-marketpleys. Na etom shage vy vybiraete, **kuda idut vashi tovary** i **kakoy teg ikh otmechaet**.
+Nazhmite **Dal'she**.
 
-1. Otmette marketpleys (ili marketpleysy), gde khotite publikovatsya.
-2. Dlya kazhdogo vvedite teg iz Shaga 1 v pole **Tegi tovarov**.
+### Tegi tovarov
 
-Pravilo prostoe: importiruyutsya tolko tovary s odnim iz etikh tegov, i **odin tovar mozhet prinadlezhat tolko odnomu marketpleysu**. Esli vy prodaete na oboikh, ispolzuyte raznye tegi (naprimer `oglasino` dlya odnogo i `oglasino-moto` dlya drugogo) — i davayte kazhdomu tovaru tolko odin iz nikh.
+Etot shag nazyvayetsya **Sayty i tegi**. V pole **Tegi tovarov** vvedite teg, kotoryy vy sozdali na Shage 1.
 
-Dlya odnogo marketpleysa mozhno vvesti neskolko tegov cherez zapyatuyu. Schitaetsya lyuboy iz nikh.
+Importiruyutsya tol'ko tovary s etim tegom. Mozhno vvesti neskol'ko tegov cherez zapyatuyu. Podkhodit lyuboy iz nikh.
 
-![Vybor marketpleysa i vvod tega](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-wizard-sites-tags.png)
+![Vvod tega](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-wizard-sites-tags.png)
 
-### Sopostavlenie kategoriy
+Kogda vy nazhmete **Dal'she**, Oglasino podklyuchitsya k vashemu magazinu i vse proverit. Vy uvidite soobshcheniye „Proverka magazina…“. Yesli chto-to ne tak, vy poluchite ponyatnoye soobshcheniye. Dva samykh chastykh:
 
-Teper Oglasino schityvaet vashi tovary s tegom i gruppiruet ikh po kategoriyam _vashego_ magazina. Dlya kazhdoy vashey kategorii vy govorite, k kakoy **kategorii Oglasino** eti tovary otnosyatsya. Eto nazyvaetsya sopostavleniem. Primer: vasha kategoriya "Zimnie noski" → kategoriya Oglasino "Noski".
+- „Magazin otklonil vashi API-klyuchi. Prover'te klyuch i sekret, i chto u klyucha yest' pravo na chteniye.“
+- „My ne mozhem poluchit' dostup k vashemu magazinu. Prover'te adres i dostupnost' sayta.“
 
-Chtoby bylo bystree, Oglasino predlagaet blizhayshee sovpadenie dlya kazhdoy vashey kategorii — vy uvidite metku **Predlozheno**. Predlozhenie mozhno prinyat, pomenyat ili ostavit kategoriyu nesopostavlennoy (eto prosto znachit, chto ee tovary ne poluchat kategoriyu iz sopostavleniya — vy zadadite ikh po odnomu).
+Odin magazin mozhno podklyuchit' tol'ko k odnomu akkauntu Oglasino. Yesli vash uzhe podklyuchen k drugomu akkauntu, Oglasino soobshchit vam ob etom.
 
-- Kategoriya, kotoruyu vy vybrali dlya sektsii, deystvuet na **kazhdyy tovar v etoy sektsii**...
-- ...esli tolko vy ne otkroete tovar i ne dadite emu **ego sobstvennuyu** kategoriyu. Sobstvennyy vybor tovara vsegda pobezhdaet.
+### Sopostavleniye kategoriy
 
-**Ne uvereny, kakaya kategoriya podkhodit?** Vyberite luchshiy variant i idite dalshe. Nasha komanda proveryaet kazhdyy tovar vo vremya proverki i ispravlyaet kategorii, gde nuzhno. Zdes nelzya "oshibitsya" tak, chtoby eto navredilo.
+Teper' Oglasino chitayet vashi tovary s tegom i gruppiruyet ikh po kategoriyam _vashego_ magazina. Dlya kazhdoy svoyey kategorii vy ukazyvayete, k kakoy **kategorii Oglasino** otnosyatsya eti tovary. Primer: vasha kategoriya "Sherstyanye noski" idet v kategoriyu Oglasino „Nizhneye bel'ye i noski“.
 
-U kazhdogo tovara dolzhna byt kategoriya do otpravki — master pokazyvaet, u skolkikh tovarov ee eshche net.
+Chtoby bylo bystreye, Oglasino predlagayet kategoriyu dlya kazhdoy vashey. Na mgnoveniye vy mozhete uvidet' soobshcheniye „AI predlagayet kategorii…“. Zatem kazhdaya stroka pokazyvayet predlozhennuyu kategoriyu s metkoy **Predlozheno**.
 
-![Sopostavlenie vashikh kategoriy s kategoriyami Oglasino](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-wizard-mapping.png)
+![Kategorii vashego magazina s predlozhennymi kategoriyami Oglasino](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-wizard-mapping.png)
 
-### Filtry
+Chto delat' na etom shage:
 
-Filtry — eto melkie detali, po kotorym pokupateli suzhayut poisk: sostoyanie (novyy ili b/u), dostavka i tak dalee. Obyavleniya s khoroshimi filtrami nakhodyat chashche, tak chto etot shag stoit odnoy minuty.
+- **Prover'te kazhdoye predlozheniye.** Stroka pokazyvayet tol'ko poslednyuyu chast' nazvaniya kategorii, a odno i to zhe nazvaniye yest' i v zhenskom, i v muzhskom, i v detskom razdele. Nazhmite na stroku, chtoby otkryt' yeye, zatem otkroyte pole pod **Sopostav'te etu kategoriyu s:**, chtoby uvidet', v kakoy gruppe nakhoditsya kategoriya. Izmenite yeye, yesli ona ne podkhodit.
+- **Dayte kategoriyu kazhdoy stroke, u kotoroy yeye net.** Takaya stroka pomechena „1 bez kategorii“. Predlozheniye nakhoditsya ne vsegda.
+- V otkrytoy stroke vy vidite i yeye tovary. Kategoriya stroki deystvuyet dlya **kazhdogo tovara v ney**, yesli tol'ko vy ne dadite odnomu tovaru **yego sobstvennuyu** kategoriyu. Sobstvennaya kategoriya tovara vsegda vazhneye.
 
-Znacheniya filtrov vy zadaete **odin raz na sektsiyu**, i kazhdyy tovar v etoy sektsii ikh ispolzuet. Kak i s kategoriyami, otdelnyy tovar mozhet imet svoi znacheniya — otkroyte tovar, otkroyte ego filtry i pomenyayte, chto nuzhno. Znachenie, kotoroe vy zadali samomu tovaru, pomechaetsya kak izmenennoe, i vsegda mozhno vernutsya k znacheniyam sektsii.
+**Dal'she** ostayetsya serym, poka u kazhdogo tovara ne budet kategorii.
 
-Dve osobye veshchi:
+**Ne uvereny, kakaya kategoriya podkhodit?** Vyberite tu, kotoraya kazhetsya samoy blizkoy, i prodolzhayte. Vo vremya proverki nasha komanda smotrit kazhdyy tovar i ispravlyayet kategorii tam, gde nuzhno.
 
-- Filtr s metkoy **Obyazatelno** dolzhen imet znachenie do otpravki. (Vnachale eto _sostoyanie_ — novyy ili b/u.)
-- Filtr _nalichiya_ vedetsya avtomaticheski po ostatkam vashego magazina. Ego vy nikogda ne zadaete.
+### Fil'try
 
-![Nastroyka filtrov sektsii](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-wizard-filters.png)
+Fil'try — eto nebol'shiye detali, po kotorym pokupateli suzhayut poisk, naprimer sostoyaniye (novoye ili b/u) i dostavka. Obyavleniya s khoroshimi fil'trami nakhodyat chashche.
 
-![Dialog filtrov tovara](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-wizard-product-filters.png)
+Fil'try nakhodyatsya vnutri kazhdoy kategorii vashego magazina, pod polem kategorii. Vy zadayete ikh **odin raz na kategoriyu**, i imi pol'zuyetsya kazhdyy tovar v ney.
 
-### Proverte i otpravte
+- Fil'tr s metkoy **Obyazatel'no** dolzhen imet' znacheniye. Vnachale eto **Sostoyaniye**. Ono uzhe vybrano: **Novoye neispol'zovannoye**. Yesli vy prodayete b/u tovary, izmenite yego.
+- Fil'tr _nalichiya_ vedetsya avtomaticheski, po ostatkam v vashem magazine. Vy yego nikogda ne nastraivayete.
 
-Posledniy shag pokazyvaet svodku vsego: vash magazin, marketpleys, teg, skolko tovarov, kategorii. Eshche odna veshch, kotoruyu nuzhno znat, otkryto:
+![Fil'try odnoy kategorii vashego magazina](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-wizard-filters.png)
 
-> Posle otpravki vashi tovary idut nashey komande na proverku. Nichto ne poyavitsya na sayte, poka ne budet odobreno.
+U otdel'nogo tovara mogut byt' svoi znacheniya. V otkrytoy stroke nazhmite **Izmenit' fil'try** u etogo tovara i izmenite to, chto nuzhno. Znacheniye, kotoroye vy sami zadali u tovara, pomecheno **Izmeneno**, a **Sbrosit' do razdela** vozvrashchayet yego.
 
-Polezno znat i eto: foto tovarov berutsya pryamo iz vashego magazina i budut pokazany na Oglasino.
+![Fil'try odnogo tovara](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-wizard-product-filters.png)
 
-Dovolny svodkoy? Nazhmite **Otpravit na proverku**.
+### Prosmotrite i otprav'te
+
+Posledniy shag pokazyvayet svodku: vash magazin, vash teg, skol'ko kategoriy sopostavleno, i vashi pereklyuchateli. I yeshche odnu veshch', prostymi slovami:
+
+> Posle otpravki vashi tovary postupayut k nam na proverku. Nichego ne poyavlyayetsya na sayte, poka ne budet odobreno.
+
+Svodka vas ustraivayet? Nazhmite **Na proverku**.
 
 ![Itogovaya svodka](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-wizard-review.png)
 
 ## Shag 3: Proverka
 
-Posle otpravki vashe podklyuchenie pokazyvaet **Ozhidaet proverki**. Vot chto eto znachit, chestno i polnostyu:
+Posle otpravki **Moy magazin** pokazyvayet **Ozhidayet proverki**. Vot chto eto znachit:
 
-- Nasha komanda smotrit kazhdyy otpravlennyy tovar — nazvaniya, foto, kategorii — i kazhdyy odobryaet ili otklonyaet s korotkim obyasneniem. Esli vy gde-to vybrali ne tu kategoriyu, my prosto ee ispravim.
-- **Poka proverka otkryta, eta partiya zablokirovana.** Vy ne mozhete redaktirovat eti tovary i ne vidite resheniya po khodu. Eto sdelano spetsialno: vse resheniya prikhodyat **srazu**, kogda proverka zavershena, — odin ponyatnyy rezultat vmesto sbivayushchego s tolku ruchya.
-- Vash magazin vse eto vremya rabotaet kak obychno — proverka kasaetsya tolko togo, chto na Oglasino.
-
-Kogda proverka zavershitsya, vy poluchite uvedomlenie (v prilozhenii i po pochte). Dalee:
-
-- **Odobrennye tovary** gotovy k publikatsii — smotrite sleduyushchiy shag.
-- **Otklonennye tovary** (esli takie est) poyavyatsya na vashey stranitse **Problemy**, kazhdyy s prichinoy. Mozhno ispravit ili zaprosit eshche odnu proverku — smotrite [Esli chto-to otkloneno](#esli-chto-to-otkloneno).
+- Nasha komanda smotrit kazhdyy otpravlennyy tovar: nazvaniya, fotografii, kategorii. Kazhdyy tovar odobryayetsya ili otklonyayetsya s korotkoy prichinoy. Yesli vy gde-to vybrali nevernuyu kategoriyu, my yeye ispravim.
+- **Poka proverka otkryta, vse otpravlennoye zablokirovano.** Vy ne mozhete izmenyat' eti tovary i ne vidite resheniy, poka oni prinimayutsya. Vse resheniya prikhodyat **srazu**, kogda proverka zakonchena.
+- Vash magazin vse eto vremya rabotayet kak obychno. Proverka kasayetsya tol'ko togo, chto nakhoditsya na Oglasino.
 
 ![Poka idet vasha proverka](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-pending-review.png)
 
-## Shag 4: Opublikuyte vashi tovary
+Kogda proverka zakonchitsya, vy poluchite uvedomleniye v prilozhenii i po email. Zatem:
 
-Vot pravilo, kotoroe Oglasino ne narushaet nikogda: **obyavlenie nikogda ne vykhodit v prodazhu bez vashego soglasiya.** Odobrenie nashey komandy — eto ne publikatsiya. Publikuete _vy_ (ili vklyuchaete pereklyuchatel, kotoryy publikuet za vas; oba varianta — vashe reshenie).
+- **Odobrennye tovary** gotovy k publikatsii. Smotrite sleduyushchiy shag.
+- **Otklonennye tovary**, yesli oni yest', poyavlyayutsya na stranitse **Problemy**, kazhdyy so svoyey prichinoy. Smotrite "Yesli chto-to otkloneno" nizhe.
 
-Otkroyte **Gotovo k sinkhronizatsii**. Zdes zhdet kazhdyy odobrennyy, eshche ne opublikovannyy tovar.
+Inogda my voobshche ne mozhem odobrit' podklyucheniye. Togda **Moy magazin** pokazyvayet „Vashe podklyucheniye ne bylo odobreno“ s nashey prichinoy. Vy mozhete ispravit' to, chto nuzhno, ili nazhat' **Poprosit' povtornuyu proverku**.
 
-- Opublikuyte odin tovar, otmette neskolko i nazhmite **Opublikovat vybrannoe**, ili nazhmite **Opublikovat vse**.
-- Opublikovannyy tovar stanovitsya zhivym obyavleniem na marketpleyse, vidimym pokupatelyam.
-- Inogda stroka otklyuchena s primechaniem — etot tovar chego-to zhdet (naprimer, smeny kategorii, kotoraya eshche na proverke). Zablokirovana tolko eta stroka; vse ostalnoe mozhno.
+## Shag 4: Opublikuyte svoi tovary
+
+Obyavleniye nikogda ne stanovitsya vidimym bez vashego resheniya. Odobreniye nashey komandy — eto ne publikatsiya. Publikuyete _vy_, ili vy vklyuchayete pereklyuchatel', kotoryy publikuyet za vas.
+
+Otkroyte **Gotovo k sinkhronizatsii**. Zdes' zhdet kazhdyy odobrennyy tovar, kotoryy yeshche ne opublikovan.
+
+- Nazhmite **Opublikovat'** u odnogo tovara, otmet'te neskol'ko i nazhmite **Opublikovat' vybrannoye**, ili nazhmite **Opublikovat' vse**. Pered tem kak opublikovat' vse, Oglasino prosit podtverzhdeniya.
+- Zatem Oglasino sam zapuskayet sinkhronizatsiyu. Kogda ona zakonchitsya, opublikovannye tovary stanut vidimymi obyavleniyami.
+- Inogda stroka otklyuchena s poyasneniyem, naprimer „Po etomu tovaru ozhidayetsya izmeneniye kategorii.“ Zablokirovana tol'ko eta stroka. Vse ostal'noye mozhno publikovat'.
 
 ![Publikatsiya so stranitsy Gotovo k sinkhronizatsii](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-ready-for-sync.png)
 
-**Ne khotite nazhimat kazhdyy raz?** Dva pereklyuchatelya iz Shaga 2 eto reshayut:
+**Ne khotite nazhimat' kazhdyy raz?** Eto reshayut dva pereklyuchatelya iz Shaga 2:
 
-- **Avtopublikatsiya posle pervoy proverki** — kogda vasha pervaya proverka zavershitsya, odobrennye tovary srazu vykhodyat v prodazhu.
-- **Avtopublikatsiya posle sleduyushchikh proverok** — to zhe samoe dlya kazhdoy proverki posle pervoy.
+- **Avtomaticheskaya publikatsiya posle pervoy proverki**: kogda vasha pervaya proverka zakonchitsya, odobrennye tovary srazu stanut vidimymi.
+- **Avtomaticheskaya publikatsiya posle posleduyushchikh proverok**: to zhe samoye dlya kazhdoy proverki posle pervoy.
 
-Esli oba vyklyucheny, vse vsegda zhdet vas na stranitse Gotovo k sinkhronizatsii. A tretiy pereklyuchatel, **Avtomaticheski aktivirovat importirovannye tovary**, reshaet, kak tovary prikhodyat: vklyucheno — oni stanovyatsya vidimymi srazu posle importa; vyklyucheno — oni sinkhroniziruyutsya, no ostayutsya skrytymi, poka vy sami ikh ne aktiviruete.
+Kogda oba vyklyucheny, vse zhdet vas na stranitse Gotovo k sinkhronizatsii. Pereklyuchateli nakhodyatsya na stranitse **Moy magazin**, v kartochke **Nastroyki sinkhronizatsii**. Izmenite to, chto khotite, i nazhmite **Sokhranit' nastroyki**.
 
-Vse tri — vash vybor, i ikh mozhno pomenyat v lyuboy moment na stranitse **Podklyuchenie**.
+![Vashi nastroyki sinkhronizatsii](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-connection-settings.png)
 
-![Pereklyuchateli vashego podklyucheniya](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-connection-settings.png)
+## Moy magazin posle podklyucheniya
 
-## Kak rabotaet sinkhronizatsiya
+Posle pervoy proverki vashe podklyucheniye aktivno, i **Moy magazin** menyayetsya. Sverkhu vniz stranitsa pokazyvayet:
 
-Kogda vasha pervaya proverka zavershena, podklyuchenie stanovitsya **Aktivno**, i Oglasino nachinaet regulyarno proveryat vash magazin. "Sinkhronizatsiya" — eto prosto takaya proverka.
+- vashe podklyucheniye: adres magazina, konets vashego klyucha, vash teg;
+- **Poslednyaya sinkhronizatsiya**: kogda Oglasino v posledniy raz proveryal vash magazin i chto on sdelal;
+- pyat' stranits: **Tovary magazina**, **Sopostavleniya kategoriy**, **Novye tovary**, **Gotovo k sinkhronizatsii** i **Problemy**. Chislo ryadom s **Problemy** pokazyvayet, skol'ko veshchey zhdet vas tam;
+- **Tegi tovarov**, s knopkoy **Redaktirovat'**, gde vy dobavlyayete ili menyayete tegi;
+- **Nastroyki sinkhronizatsii**;
+- **Zakryt' podklyucheniye**.
 
-**Chto obnovlyaetsya avtomaticheski na vashikh zhivykh obyavleniyakh:**
+![Pyat' stranits na stranitse Moy magazin](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-shop-hub.png)
 
-- Izmeneniya tsen.
-- Izmeneniya nazvaniya, opisaniya i foto.
-- Nalichie: raskuplennyy tovar avtomaticheski snimaetsya s prodazhi; kogda on snova v nalichii, obyavlenie vozvrashchaetsya. (Eto nikogda ne otmenyaet vashi resheniya — tovar, kotoryy vy skryli, ostaetsya skrytym.)
-- Novye tovary s tegom _obnaruzhivayutsya_ — oni poyavlyayutsya na vashey stranitse **Novye tovary** i zhdut vas. Smotrite [Dobavlenie novykh tovarov pozzhe](#dobavlenie-novykh-tovarov-pozzhe).
+## Kak rabotayet sinkhronizatsiya
 
-**Chto NIKOGDA ne proiskhodit avtomaticheski:**
+"Sinkhronizatsiya" znachit, chto Oglasino proveryayet vash magazin.
 
-- Publikatsiya novogo obyavleniya. Novye tovary vsegda prokhodyat proverku, a potom Gotovo k sinkhronizatsii (ili vash pereklyuchatel avtopublikatsii). Vsegda.
+**Chto obnovlyayetsya avtomaticheski v vashikh vidimykh obyavleniyakh:**
 
-**Temp i kontrol:**
+- Izmeneniya tseny.
+- Izmeneniya nazvaniya, opisaniya i fotografiy.
+- Ostatki: tovar, kotoryy zakonchilsya, avtomaticheski snimayetsya. Kogda on snova poyavlyayetsya v nalichii, obyavleniye vozvrashchayetsya.
+- Novye tovary s tegom _obnaruzhivayutsya_. Oni poyavlyayutsya na stranitse **Novye tovary** i zhdut vas tam.
 
-- Kak chasto my proveryaem, opredelyaet **Interval sinkhronizatsii** na vashey stranitse Podklyuchenie. Po umolchaniyu — kazhdye 6 chasov; minimum — 60 minut.
-- Ne terpitsya? Nazhmite knopku momentalnoy sinkhronizatsii na stranitse Podklyuchenie. (Raz v chas.)
-- Stranitsa Podklyuchenie vsegda pokazyvaet vashu **poslednyuyu sinkhronizatsiyu**: kogda ona byla, chto sdelala (skolko sozdano / obnovleno / ubrano) i kakie tovary propustila, s prichinoy.
+**Chto nikogda ne proiskhodit avtomaticheski:** publikatsiya novogo obyavleniya. Novye tovary vsegda prokhodyat proverku, a zatem stranitsu Gotovo k sinkhronizatsii ili vash pereklyuchatel' avtomaticheskoy publikatsii.
 
-Esli sinkhronizatsiya propustila tovar, prichina govorit, chey eto khod: chto-to nuzhno popravit v vashem magazine, vremennaya problema, kotoraya povtoritsya sama, ili chto-to na nashey storone, gde vam nichego delat ne nuzhno.
+**Kak sledit' za sinkhronizatsiyey.** Poka sinkhronizatsiya idet, **Moy magazin** pokazyvayet „Sinkhronizatsiya vypolnyayetsya“. Stranitsu mozhno pokinut'. Kogda ona zakonchitsya, **Poslednyaya sinkhronizatsiya** pokazhet rezul'tat i chisla: sozdano, obnovleno, bez izmeneniy, deaktivirovano, reaktivirovano, udaleno, propushcheno i peresopostavleno. Yesli kakiye-to tovary propushcheny, stroka pod chislami govorit pochemu.
 
-## Dobavlenie novykh tovarov pozzhe
+Yesli sinkhronizatsiya ne udalas', vy vidite „Poslednyaya sinkhronizatsiya ne udalas'“ s prichinoy, naprimer „Vash magazin seychas nedostupen. Sinkhronizatsiya budet povtorena pozzhe.“
 
-Eto ezhednevnaya rutina, i ona korotkaya:
+![Rezul'tat posledney sinkhronizatsii](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-sync-card.png)
 
-1. V WooCommerce postavte vash teg na novyy tovar. Eto edinstvennoe, chto vy delaete v magazine.
-2. Pri sleduyushchey sinkhronizatsii tovar poyavitsya na vashey stranitse **Novye tovary** na Oglasino.
-3. Obychno u nego uzhe est kategoriya (iz vashego sopostavleniya). Pomenyayte, esli khotite, ili vyberite, esli ee net — tovar nelzya otpravit bez kategorii.
-4. Nastroyte emu filtry, esli nuzhno (obyazatelnye filtry dolzhny imet znachenie).
-5. Otmette tovary i nazhmite **Otpravit vybrannoe**.
-6. Partiya idet na proverku. Kogda ona zavershitsya, vy poluchite uvedomlenie, a odobrennye tovary popadut v **Gotovo k sinkhronizatsii** kak obychno.
+**Vremya i upravleniye:**
 
-Tovary, kotorye poka nelzya otpravit, vydeleny s prichinoy pryamo v stroke — chashche vsego "snachala vyberite kategoriyu" ili problema s tegom (smotrite [Tegi: vse pravila](#tegi-vse-pravila)).
+- Kak chasto my proveryayem, zadayet **Interval sinkhronizatsii** v kartochke **Nastroyki sinkhronizatsii**. Nachal'noye znacheniye — kazhdye 6 chasov. Minimum — 60 minut.
+- Ne khotite zhdat'? Nazhmite **Sinkhronizirovat' seychas**. Eto mozhno delat' raz v chas.
+- **Priostanovit'** ostanavlivayet sinkhronizatsiyu, poka vy ne nazhmete **Vozobnovit'**.
+- Poka sinkhronizatsiya idet, eti knopki otklyucheny.
+
+## Dobavleniye novykh tovarov pozzhe
+
+Eto povsednevnaya rutina, i ona korotkaya:
+
+1. V WooCommerce postav'te svoy teg na novyy tovar. Eto yedinstvennoye, chto vy delayete v svoyem magazine.
+2. Pri sleduyushchey sinkhronizatsii tovar poyavitsya na stranitse **Novye tovary**. Tovary sgruppirovany po kategoriyam vashego magazina.
+3. Otkroyte gruppu. U kazhdogo tovara obychno uzhe yest' kategoriya, iz vashego sopostavleniya. Izmenite yeye, yesli khotite. Tovar bez kategorii otpravit' nel'zya: „Vyberite kategoriyu pered otpravkoy.“
+4. Nazhmite **Izmenit' fil'try** u tovara, yesli yemu nuzhny svoi znacheniya fil'trov.
+5. Otmet'te tovary i nazhmite **Otpravit' vybrannoye**.
+6. Oni ukhodyat na proverku. Kogda ona zakonchitsya, vy poluchite uvedomleniye, a odobrennye tovary, kak obychno, popadut na stranitsu **Gotovo k sinkhronizatsii**.
 
 ![Novye tovary zhdut vas](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-new-products.png)
 
-## Upravlenie obyavleniyami
+Mozhno nachat' ispol'zovat' i vtoroy teg. Na stranitse **Moy magazin** nazhmite **Redaktirovat'** ryadom s **Tegi tovarov** i dobav'te yego. Tovary s etim tegom poyavyatsya na stranitse **Novye tovary** posle sleduyushchey sinkhronizatsii.
 
-**Tovary magazina** — eto kazhdoe zhivoe obyavlenie, prishedshee iz vashego magazina. Otkroyte lyuboy tovar, chtoby uvidet ego deystviya: posmotret obyavlenie, otkryt ego v vashem magazine, zaprosit smenu kategorii ili pomenyat ego filtry.
+## Upravleniye obyavleniyami
 
-![Deystviya odnogo tovara](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-product-actions.png)
+**Tovary magazina** pokazyvayet kazhdoye obyavleniye, kotoroye prishlo iz vashego magazina. Kazhdaya kartochka pokazyvayet, kogda obyavleniye sinkhronizirovalos' v posledniy raz.
 
-S etoy stranitsy vy mozhete:
+![Obyavleniya iz vashego magazina](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-shop-products.png)
 
-- Otkryt lyuboe obyavlenie i uvidet ego glazami pokupateley.
-- **Skryt obyavlenie.** Skrytie ubiraet ego s sayta dlya pokupateley, no ono vse vremya poluchaet obnovleniya iz vashego magazina (tsena, nalichie, foto). Kogda zakhotite vernut — pokazhite ego snova, i sleduyushchaya sinkhronizatsiya vernet ego onlayn. Skrytie deystvuet na odno obyavlenie i polnostyu obratimo.
-- **Zaprosit smenu kategorii** dlya tovara — smotrite sleduyushchiy razdel.
+Nazhmite na tovar, chtoby otkryt' **Funktsii**:
 
-Polezno znat: obyavleniya, importirovannye iz vashego magazina, _upravlyayutsya vashim magazinom_. Tovar vy menyaete v WooCommerce — ne na Oglasino — i izmeneniya prikhodyat pri sleduyushchey sinkhronizatsii. V etom i sut: odno mesto dlya redaktirovaniya.
+- **Predprosmotr tovara**: vy vidite obyavleniye tak, kak yego vidyat pokupateli.
+- **Posmotret' v magazine**: otkryvayet tovar v vashem magazine.
+- **Zaprosit' smenu kategorii**: smotrite sleduyushchiy razdel.
+- **Izmenit' fil'try**: zadayet znacheniya fil'trov tol'ko dlya etogo tovara.
 
-![Vashi zhivye obyavleniya iz magazina](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-shop-products.png)
+![Funktsii odnogo tovara](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-product-actions.png)
+
+Polezno znat':
+
+- Obyavleniyami, importirovannymi iz vashego magazina, _upravlyayet vash magazin_. Tovar vy menyayete v WooCommerce, ne na Oglasino, a izmeneniya prikhodyat pri sleduyushchey sinkhronizatsii.
+- **Chtoby snyat' odno obyavleniye**, uberite s nego teg v svoyem magazine. Ono snimayetsya pri sleduyushchey sinkhronizatsii. Vernite teg, i obyavleniye vernetsya.
+- Obyavleniye mozhet imet' metku **Skryto**. Tak byvayet, kogda pri smene kategorii vy vybirayete „Skryt' do resheniya“. Nazhmite **Pokazat'** u nego, chtoby snova pokazat' yego.
 
 ## Smena kategorii
 
-Kategorii — edinstvennoe, chto prokhodit proverku dazhe kogda tovar uzhe v prodazhe: kategoriya opredelyaet, gde pokupateli vas nakhodyat, poetomu nasha komanda podtverzhdaet izmeneniya. Dva vida:
+Kategoriya opredelyayet, gde pokupateli nakhodyat vash tovar, poetomu nasha komanda podtverzhdayet kazhdoye izmeneniye. Yest' dva vida.
 
-**Smena kategorii odnogo tovara.** Na stranitse **Tovary magazina** otkroyte tovar i nazhmite **Zaprosit smenu kategorii**. Vyberite novuyu kategoriyu, nastroyte dlya nee filtry i vyberite, chto proiskhodit, poka zapros zhdet:
+**Smena kategorii odnogo tovara.** Na stranitse **Tovary magazina** nazhmite na tovar i vyberite **Zaprosit' smenu kategorii**. V pole **Novaya kategoriya** vyberite kategoriyu, zadayte fil'try v razdele **Fil'try dlya novoy kategorii** i vyberite, chto proiskhodit, poka zapros zhdet:
 
-- **Skryt do resheniya** — obyavlenie ubiraetsya, poka proverka ne zavershitsya.
-- **Ostavit aktivnym** — obyavlenie ostaetsya v prodazhe v tekushchey kategorii, poka proverka ne zavershitsya.
+- **Ostavit' aktivnym**: obyavleniye ostayetsya aktivnym v tekushchey kategorii, poka my ne reshim. Eto obychnyy vybor.
+- **Skryt' do resheniya**: obyavleniye snimayetsya, poka my ne reshim.
 
-Zatem **Otpravit zapros na smenu**. Esli ego odobryat, izmenenie primenitsya avtomaticheski, i tovar vyydet (ili ostanetsya) v prodazhe. Esli otklonyat — vse ostanetsya rovno kak bylo, a prichinu vy naydete na stranitse **Problemy**. Poka zapros zhdet, tovar pomechen kak na proverke, i ego knopka smeny otklyuchena — odin otkrytyy zapros na tovar.
+Zatem nazhmite **Otpravit' zapros na izmeneniye**. Yesli on odobren, izmeneniye primenyayetsya samo. Yesli otklonen, vse ostayetsya kak bylo, a prichinu vy naydete na stranitse **Problemy**. Poka zapros zhdet, tovar imeyet metku **Na proverke**.
 
-**Smena kategorii po umolchaniyu u sopostavleniya.** Stranitsa **Sopostavleniya kategoriy** pokazyvaet kazhduyu kategoriyu vashego magazina i ee kategoriyu Oglasino po umolchaniyu — tu, kotoruyu nasleduyut budushchie tovary.
+**Smena kategorii dlya odnoy kategorii vashego magazina.** Stranitsa **Sopostavleniya kategoriy** pokazyvayet kazhduyu kategoriyu vashego magazina s yeye kategoriyey po umolchaniyu (**Kategoriya po umolchaniyu**). Yeye poluchayut novye tovary etoy kategorii.
 
-- U stroki bez kategorii po umolchaniyu est knopka, chtoby ee zadat. Pervoe zadanie deystvuet tolko na budushchie tovary — i prokhodit korotkuyu proverku.
-- U stroki s sushchestvuyushchey est **Izmenit kategoriyu po umolchaniyu**. Kogda takoe izmenenie odobreno, obnovlyayutsya i tovary, uzhe ispolzuyushchie etu kategoriyu po umolchaniyu. Tovary, kotorym vy dali sobstvennuyu kategoriyu, ne trogayutsya nikogda.
-- Kategoriya po umolchaniyu, podtverzhdennaya nashey komandoy, neset metku **Podtverzhdeno**.
+- Nazhmite **Izmenit' kategoriyu po umolchaniyu**, v pole **Novaya kategoriya** vyberite kategoriyu, vyberite **Ostavit' aktivnym** ili **Skryt' do resheniya** i nazhmite **Otpravit' zapros na izmeneniye**.
+- Kogda izmeneniye odobreno, obnovlyayutsya i tovary, kotorye uzhe ispol'zuyut etu kategoriyu po umolchaniyu. Tovary, kotorym vy dali sobstvennuyu kategoriyu, ne zatragivayutsya.
+- U stroki bez kategorii po umolchaniyu yest' **Zadat' kategoriyu po umolchaniyu**. Eto rabotayet tak zhe.
+- Kategoriya po umolchaniyu, kotoruyu podtverdila nasha komanda, imeyet metku **Podtverzhdeno**.
+- Poka otkryta proverka, kotoraya kasayetsya etoy stroki, vmesto knopki vy vidite „Zablokirovano, poka idet proverka“.
 
-Poka otkryta proverka, zatragivayushchaya sopostavlenie, ego knopki otklyucheny s korotkim obyasneniem — oni ne ischezayut, prosto zhdut.
+![Smena kategorii po umolchaniyu dlya odnoy kategorii vashego magazina](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-category-mappings.png)
 
-![Vashi sopostavleniya kategoriy](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-category-mappings.png)
+## Izmeneniye fil'trov pozzhe
 
-## Filtry
+Fil'try mozhno menyat' v lyuboy moment. **Izmeneniya fil'trov ne prokhodyat proverku.**
 
-Vse iz shaga s filtrami prodolzhaet rabotat i posle zapuska, i filtry mozhno menyat v lyuboy moment — **izmeneniya filtrov ne prokhodyat proverku**.
+- **Dlya vsey kategorii:** na stranitse **Sopostavleniya kategoriy** nazhmite **Fil'try razdela** v stroke, izmenite znacheniya i nazhmite **Sokhranit' fil'try**. Oni deystvuyut dlya kazhdogo tovara etoy kategorii, krome tovarov so svoimi znacheniyami.
+- **Dlya odnogo tovara:** na stranitse **Tovary magazina** nazhmite na tovar i vyberite **Izmenit' fil'try**. Na stranitse **Novye tovary** nazhmite **Izmenit' fil'try** v yego stroke.
+- U fil'trov s metkoy **Obyazatel'no** vsegda dolzhno byt' znacheniye. Yego mozhno izmenit', no nel'zya ostavit' pustym.
+- Fil'tr _nalichiya_ sleduyet za ostatkami vashego magazina, i menyat' yego nel'zya.
 
-- **Filtry razdela:** na stranitse **Sopostavleniya kategoriy** u kazhdoy sektsii est knopka **Filtry razdela**. Sokhranennye tam znacheniya deystvuyut na kazhdyy tovar sektsii — krome tovarov, gde vy zadali sobstvennye znacheniya.
-- **Filtry tovara:** na stranitsakh **Tovary magazina** (i **Novye tovary**) otkroyte tovar i pomenyayte ego filtry, chtoby zadat znacheniya tolko dlya nego. Vashi sobstvennye znacheniya pomecheny kak izmenennye; ikh vsegda mozhno vernut pod kontrol sektsii.
-- **Obyazatelnye** filtry vsegda dolzhny imet znachenie — obyazatelnoe znachenie mozhno pomenyat, no nelzya ostavit pustym.
-- Filtr _nalichiya_ avtomaticheskiy (on sleduet za ostatkami vashego magazina), i ego menyat nelzya.
+Tak kak izmeneniya fil'trov ne prokhodyat proverku, yest' ogranicheniye na to, skol'ko ikh mozhno sdelat' za korotkoye vremya. Vy zametite yego, tol'ko yesli chto-to s vashey storony otpravit ochen' mnogo izmeneniy srazu.
 
-Odno chestnoe zamechanie: poskolku izmeneniya filtrov ne prokhodyat proverku, est dnevnoy limit na ikh kolichestvo. On shchedryy — vy zametite ego, tolko esli chto-to na vashey storone soydet s uma i vystrelit tysyachami izmeneniy.
+![Fil'try odnoy kategorii vashego magazina](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-filter-popup.png)
 
-![Redaktirovanie filtrov sektsii](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-filter-popup.png)
+## Yesli chto-to otkloneno
 
-## Esli chto-to otkloneno
+Inogda nasha komanda otklonyayet tovar ili smenu kategorii. Vse, chto trebuyet vashego vnimaniya, nakhoditsya na odnoy stranitse: **Problemy**. Chast' stranitsy pokazyvayetsya, tol'ko kogda v ney chto-to yest'.
 
-Inogda nasha komanda otklonyaet tovar ili kategoriyu. Eto ne konets — vot kak eto rabotaet.
-
-Vse, chto trebuet vashego vnimaniya, zhivet na odnoy stranitse: **Problemy**. Tam vy naydete:
-
-- **Otkloneno proverkoy** — otklonennye tovary, kazhdyy s prichinoy proveryayushchego. Tovary, otklonennye vmeste kak gruppa, delyat odnu prichinu.
-- **Otklonennye smeny kategoriy** — s knopkoy zaprosit smenu snova, esli khotite eshche odnu popytku.
-- **Otklonennye perenosy** — smotrite [razdel o perenose](#perenos-tovara-na-drugoy-marketpleys).
-- **Lishnie tegi marketpleysov** — zhivye tovary s tegom drugogo marketpleysa. Uberite lishniy teg v magazine, i eto ochistitsya samo. Poka mozhno skryt obyavlenie.
-- **Propushchennye tovary** — tovary, kotorye sinkhronizatsiya ne smogla importirovat, kazhdyy s prichinoy i s tem, chey eto khod.
-
-**Ne soglasny s resheniem?** Nazhmite **Zaprosit eshche odnu proverku**. Mozhno dobavit korotkuyu zametku dlya proveryayushchego (do 500 znakov) — obyasnite v ney, chto proveryayushchiy mog upustit. Vasha apellyatsiya idet v obychnuyu ochered proverki, i vy poluchite uvedomlenie s rezultatom. Chtoby ochered ostavalas chestnoy, tu zhe veshch mozhno obzhalovat snova tolko cherez neskolko dney.
-
-Esli otklonena tselaya vasha _kategoriya_, ee tovary snimayutsya s marketpleysa vmeste — i vmeste vozvrashchayutsya, esli reshenie otmenyat. Vam ne nuzhno nichego delat po kazhdomu tovaru.
+- **Otklonennye tovary**, kazhdyy s prichinoy, kotoruyu ukazala nasha komanda.
+- **Otklonennye izmeneniya kategorii**, s knopkoy **Zaprosit' izmeneniye snova**.
+- **Propushchennye tovary**: tovary, kotorye sinkhronizatsiya ne smogla importirovat'. U kazhdogo yest' prichina i ukazano, za kem khod: chto-to nuzhno ispravit' v vashem magazine, vremennaya problema, kotoraya povtoryayetsya sama, ili chto-to na nashey storone. Isprav'te tovar v svoyem magazine i nazhmite **Povtorit'**, ili podozhdite sleduyushchey sinkhronizatsii.
 
 ![Stranitsa Problemy](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-issues.png)
 
-## Perenos tovara na drugoy marketpleys
+**Ne soglasny s resheniyem?** Nazhmite **Poprosit' povtornuyu proverku**. Mozhno dobavit' zametku dlya proveryayushchego, do 500 simvolov. Napishite, chto proveryayushchiy mog upustit'. O rezul'tate vy poluchite uvedomleniye.
 
-Prodaete na obshchem marketpleyse to, chemu mesto na moto-marketpleyse (ili naoborot)? Prosto pomenyayte teg v magazine:
-
-1. V WooCommerce uberite teg starogo marketpleysa i dobavte teg drugogo.
-2. Pri sleduyushchey sinkhronizatsii tovar poyavitsya v razdele perenosov na vashey stranitse **Problemy**.
-3. Vyberite emu kategoriyu **na novom marketpleyse** i otpravte perenos — perenos proveryaetsya kak novyy tovar.
-4. Vashe zhivoe obyavlenie **ostaetsya v prodazhe** na starom marketpleyse vse eto vremya. Nichego ne ischezaet, poka vy zhdete.
-5. Kogda perenos odobren, vy publikuete ego kak lyuboy odobrennyy tovar (Gotovo k sinkhronizatsii ili avtopublikatsiya). Obyavlenie pereezzhaet — so svoimi otzyvami, izbrannym i soobshcheniyami.
-
-Menyaetsya odno: veb-adres obyavleniya, potomu chto ono teper zhivet na drugom marketpleyse. Starye ssylki na nego perestanut rabotat. Esli perenos vse-taki ne nuzhen — vernite staryy teg, i gotovo.
+Poka vash zapros otkryt, vmesto knopki stoit stroka „U vas uzhe yest' otkrytyy zapros po etomu. Pozhaluysta, dozhdites' resheniya.“ Posle vtorogo otkaza po tomu zhe povodu zaprosit' novuyu proverku mozhno cherez neskol'ko dney.
 
 ## Tegi: vse pravila
 
-Teg — eto vash rul. Vot chto delaet kazhdoe izmenenie tega, odnoy tablitsey:
+Teg — eto vash rul'. Vot vse, chto delayet izmeneniye tega:
 
-| Vy delaete eto v svoem magazine                                    | Eto proiskhodit na Oglasino                                                                                                       |
-| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
-| Dobavlyaete vash teg tovaru                                        | On poyavlyaetsya v **Novye tovary** i zhdet otpravki na proverku                                                                  |
-| Ubiraete teg s zhivogo obyavleniya                                 | Obyavlenie srazu ukhodit oflayn. Nichego ne udalyaetsya — vash tovar, vashe reshenie                                              |
-| Vozvrashchaete teg                                                 | Obyavlenie vozvrashchaetsya onlayn pri sleduyushchey sinkhronizatsii                                                              |
-| Menyaete odin svoy teg na drugoy dlya _togo zhe_ marketpleysa      | Nichego ne menyaetsya                                                                                                             |
-| Tovar neset neskolko tegov odnogo marketpleysa                     | Normalno — schitaetsya lyuboy iz nikh                                                                                             |
-| Menyaete teg na teg _drugogo_ marketpleysa                         | Tovar idet cherez perenos ([smotrite vyshe](#perenos-tovara-na-drugoy-marketpleys))                                               |
-| Dobavlyaete zhivomu obyavleniyu _lishniy_ teg drugogo marketpleysa | Obyavlenie ostaetsya na meste i obnovlyaetsya, no vy poluchaete zapis v **Problemy** — uberite lishniy teg, chtoby ochistit       |
-| Daete _novomu_ tovaru tegi oboikh marketpleysov                    | On zhdet v **Novye tovary** s pometkoy "ispravte teg" — ego nelzya otpravit, poka ne ostanetsya odin marketpleys                  |
-| Polnostyu udalyaete tovar iz WooCommerce                           | Ego obyavlenie na Oglasino tozhe udalyaetsya. Esli pozzhe vy sozdadite ego v magazine zanovo, on nachnet snachala kak novyy tovar |
+| Vy delayete eto v svoyem magazine          | Chto proiskhodit na Oglasino                                                                                             |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Dobavlyayete svoy teg na tovar             | On poyavlyayetsya na stranitse **Novye tovary** i zhdet, poka vy otpravite yego na proverku                              |
+| Ubirayete teg s vidimogo tovara            | Obyavleniye snimayetsya pri sleduyushchey sinkhronizatsii. Nichego ne udalyayetsya                                       |
+| Vozvrashchayete teg                        | Obyavleniye vozvrashchayetsya pri sleduyushchey sinkhronizatsii                                                          |
+| Menyayete odin svoy teg na drugoy svoy teg | Nichego ne menyayetsya                                                                                                   |
+| Na tovare neskol'ko vashikh tegov          | Vse v poryadke. Podkhodit lyuboy iz nikh                                                                                 |
+| Polnost'yu udalyayete tovar v WooCommerce  | Yego obyavleniye na Oglasino tozhe udalyayetsya. Yesli pozzhe vy sozdadite yego snova, on nachnet zanovo kak novyy tovar |
 
-## Pauza ili zakrytie podklyucheniya
+## Pauza ili zakrytiye podklyucheniya
 
-**Pauza** (na stranitse Podklyuchenie) polnostyu ostanavlivaet sinkhronizatsiyu — nichego ne obnovlyaetsya, nichego ne obnaruzhivaetsya — poka vy ee ne snimete. Vashi obyavleniya ostayutsya kak est. Ispolzuyte ee dlya otpuska ili rabot v magazine.
+**Priostanovit'**, na stranitse **Moy magazin**, polnost'yu ostanavlivayet sinkhronizatsiyu, poka vy ne nazhmete **Vozobnovit'**. Nichego ne obnovlyayetsya i nichego ne obnaruzhivayetsya. Vashi obyavleniya ostayutsya kak yest'. Ispol'zuyte eto na vremya otpuska ili obsluzhivaniya magazina.
 
-Esli vashi dannye dostupa perestali rabotat (naprimer, klyuch udalen v WooCommerce), podklyuchenie samo stanovitsya na pauzu i soobshchaet vam — vvedite klyuchi zanovo i povtorite proverku, chtoby prodolzhit.
+Podklyucheniye mozhet priostanovit'sya i samo:
 
-**Zakrytie podklyucheniya** zavershaet vse. Poskolku vashi obyavleniya vazhny, pri zakrytii vsegda sprashivaetsya, chto s nimi delat — vy vybiraete odno iz trekh:
+- **Vashi klyuchi perestali rabotat'**, naprimer potomu, chto klyuch udalen v WooCommerce. **Moy magazin** pokazyvayet „Podklyucheniye k vashemu magazinu perestalo rabotat'“. Vstav'te oba klyucha snova i nazhmite **Proverit' snova**.
+- **Ne ukazan vash status prodavtsa.** Vy vidite „Sinkhronizatsiya priostanovlena, poka vy ne ukazhete svoy status prodavtsa.“ Ukazhite yego v svoyem profile, i sinkhronizatsiya prodolzhitsya.
 
-- **Ostavit moi obyavleniya** — oni ostayutsya na Oglasino i stanovyatsya obychnymi obyavleniyami, kotorye vy redaktiruete sami; oni bolshe ne svyazany s magazinom.
-- **Deaktivirovat moi obyavleniya** — oni skryty i otvyazany; pozzhe ikh mozhno snova aktivirovat i redaktirovat.
-- **Udalit moi obyavleniya** — oni ubirayutsya s Oglasino, i ikh foto udalyayutsya.
+**Zakryt' podklyucheniye** zavershayet vse. Zakrytiye vsegda sprashivayet, chto dolzhno proizoyti s vashimi importirovannymi obyavleniyami, i vybirayete vy. Sredi variantov:
 
-Zakrytie podtverzhdaetsya vvodom zaproshennogo slova — sluchayno eto ne sdelat.
+- **Ostavit' moi obyavleniya**: oni ostayutsya na Oglasino i stanovyatsya obychnymi obyavleniyami, kotorye vy redaktiruyete sami; oni bol'she ne svyazany s vashim magazinom.
+- **Deaktivirovat' moi obyavleniya**: oni skryty i bol'she ne svyazany s vashim magazinom. Pozzhe ikh mozhno snova aktivirovat' i redaktirovat'.
 
-## Limity i pravila
+Dlya podtverzhdeniya vy vvodite slovo **ZAKRYT**. Podklyucheniye nel'zya zakryt', poka idet sinkhronizatsiya.
 
-Vse v odnom meste, bez syurprizov:
+## Ogranicheniya i pravila
 
-- **Razreshenie API-klyucha:** vsegda **Read**. Oglasino nikogda ne pishet v vash magazin.
-- **Adres magazina:** dolzhen nachinatsya s `https://`.
-- **Odin marketpleys na tovar.** Tegi tovara opredelyayut ego marketpleys, i on mozhet byt tolko odin.
-- **Interval sinkhronizatsii:** minimum 60 minut; po umolchaniyu — kazhdye 6 chasov.
-- **Ruchnaya sinkhronizatsiya:** raz v chas.
-- **Povtor propushchennykh tovarov:** do 10 tovarov v chas.
-- **Limit chisla tovarov:** obychno ego net. Oglasino mozhet zadat verkhnyuyu granitsu, skolko tovarov mozhet importirovat podklyuchenie; esli granitsa kasaetsya vas, ona pokazana na vashey stranitse Podklyuchenie, a tovary sverkh nee popadayut v propushchennye.
-- **Zametka k apellyatsii:** do 500 znakov (i ona neobyazatelna).
-- **Nazvaniya i opisaniya:** slishkom dlinnye avtomaticheski sokrashchayutsya pod format obyavleniya — nazvaniya do 80 znakov, opisaniya do 2000.
-- **Izmeneniya filtrov:** bez proverki, no deystvuet shchedryy dnevnoy limit.
-- **Valyuta magazina:** valyuta vashego magazina dolzhna podderzhivatsya marketpleysom — pri podklyuchenii my skazhem, esli eto ne tak.
+Vse v odnom meste:
 
-## Nuzhna pomoshch?
+- **Pravo API-klyucha:** vsegda **Read**. Oglasino nikogda ne pishet v vash magazin.
+- **Adres magazina:** dolzhen nachinat'sya s `https://`.
+- **Odin magazin, odin akkaunt.** Magazin mozhno podklyuchit' k odnomu akkauntu Oglasino.
+- **Interval sinkhronizatsii:** minimum 60 minut. Nachal'noye znacheniye — kazhdye 6 chasov.
+- **Sinkhronizirovat' seychas:** raz v chas.
+- **Povtor dlya propushchennykh tovarov:** do 10 tovarov v chas.
+- **Ogranicheniye chisla tovarov:** obychno yego net. Oglasino mozhet zadat' ogranicheniye na to, skol'ko tovarov mozhet importirovat' odno podklyucheniye. Tovary sverkh nego poyavlyayutsya v razdele **Propushchennye tovary**.
+- **Zametka dlya proveryayushchego:** do 500 simvolov, i ona neobyazatel'na.
+- **Nazvaniya i opisaniya:** ochen' dlinnye sokrashchayutsya, chtoby pomestit'sya v obyavleniye: nazvaniya do 80 simvolov, opisaniya do 2000.
+- **Izmeneniya fil'trov:** bez proverki, no deystvuyet ogranicheniye.
+- **Valyuta magazina:** valyuta vashego magazina dolzhna byt' toy, kotoruyu podderzhivayet Oglasino. Yesli eto ne tak, my soobshchim vam pri podklyuchenii.
 
-Napishite nam na **support@oglasino.com** — ukazhite adres vashego magazina i chto vy pytalis sdelat, i my razberemsya vmeste s vami.
+## Nuzhna pomoshch'?
+
+Napishite na **support@oglasino.com**. Ukazhite adres svoyego magazina i chto vy pytalis' sdelat', i my razberemsya vmeste.

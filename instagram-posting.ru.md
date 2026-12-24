@@ -9,15 +9,17 @@ Yesli gde-to zastryanete, napishite nam: **support@oglasino.com**.
 ## Chto vy poluchayete
 
 - Odno obyavleniye stanovitsya odnoy publikatsiyey v vashem akkaunte Instagram.
-- Publikatsiya soderzhit fotografii obyavleniya, ne bol'she desyati, v tom zhe poryadke, chto i v obyavlenii. Glavnaya fotografiya idet pervoy.
-- Fotografii publikuyutsya vertikal'no. Vsya fotografiya ostayetsya vidimoy. Svobodnoye mesto vokrug neye zapolnyayet razmytaya kopiya toy zhe fotografii.
-- Na pervoy fotografii stoit malen'kiy logotip Oglasino. Yego mozhno otklyuchit'.
+- Publikatsiya soderzhit fotografii obyavleniya, ne bol'she desyati, v tom zhe poryadke, chto i v obyavlenii. Glavnaya fotografiya idet pervoy. Mozhno vybrat' i publikatsiyu tol'ko pervoy fotografii.
+- Pervaya fotografiya poluchayet ramku Oglasino s nazvaniyem i tsenoy obyavleniya. V uglu kartinki stoit data tseny. Ramku mozhno otklyuchit'.
+- Vsya fotografiya ostayetsya vidimoy. Svobodnoye mesto vokrug neye zapolnyayet razmytaya kopiya toy zhe fotografii. Bez ramki fotografii publikuyutsya vertikal'no.
+- Logotip Oglasino stoit v ramke, pered nazvaniyem obyavleniya. Bez ramki on stoit v uglu pervoy fotografii. Yego mozhno otklyuchit'.
 - Pod fotografiyami idet tekst publikatsii, v takom poryadke:
   1. nazvaniye obyavleniya i tsena, v odnoy stroke (u podarka vmesto tseny napisano «Besplatno»),
-  2. opisaniye obyavleniya,
-  3. detali obyavleniya, naprimer marka ili razmer,
-  4. stroka «Zakazhite seychas na oglasino.com», ili «Naydite eto obyavleniye na oglasino.com», kogda obyavleniye nel'zya zakazat' na Oglasino,
-  5. kheshteg #oglasino.
+  2. gorod obyavleniya, yesli vy eto vklyuchili,
+  3. opisaniye obyavleniya,
+  4. detali obyavleniya, naprimer marka ili razmer,
+  5. stroka «Zakazhite seychas na oglasino.com», ili «Naydite eto obyavleniye na oglasino.com», kogda obyavleniye nel'zya zakazat' na Oglasino,
+  6. kheshteg #oglasino.
 
 Dve vazhnyye veshchi pered nachalom:
 
@@ -88,11 +90,18 @@ Posle podklyucheniya yeshche nichego ne publikuyetsya. Na tom zhe ekrane:
 2. V razdele **Kogda publikovat'** vyberite odno iz dvukh:
    - **Kazhdoye novoye obyavleniye, avtomaticheski.** Kazhdoye obyavleniye, kotoroye vy razmestite, publikuyetsya samo.
    - **Tol'ko po knopke, obyavleniye za obyavleniyem.** Publikuyetsya tol'ko to obyavleniye, dlya kotorogo vy nazhali knopku. Eto nachal'nyy vybor.
-3. Reshite, ostavit' li pereklyuchatel' **Logotip Oglasino na pervoy fotografii**. Vnachale on vklyuchen. Kogda vy yego otklyuchayete, ischezayet tol'ko logotip. Tekst publikatsii ostayetsya prezhnim.
+3. Reshite, ostavit' li pereklyuchatel' **Ramka Oglasino na pervoy fotografii**. Vnachale on vklyuchen. Togda pervaya fotografiya poluchayet ramku s nazvaniyem i tsenoy obyavleniya.
+4. Reshite, ostavit' li pereklyuchatel' **Logotip Oglasino na pervoy fotografii**. Vnachale on vklyuchen. S ramkoy logotip stoit pered nazvaniyem. Bez ramki on stoit v uglu fotografii. Kogda vy yego otklyuchayete, ischezayet tol'ko logotip.
+5. Reshite, ostavit' li pereklyuchatel' **Vse fotografii obyavleniya**. Vnachale on vklyuchen. Kogda vy yego otklyuchayete, publikuyetsya tol'ko pervaya fotografiya.
+6. Reshite, vklyuchit' li pereklyuchatel' **Gorod v opisanii publikatsii**. Vnachale on otklyuchen. Kogda vy yego vklyuchayete, gorod obyavleniya stoit pod nazvaniyem i tsenoy.
+
+Pod nastroykami nakhoditsya **Primer publikatsii**. On pokazyvayet kartinku i tekst publikatsii i menyayetsya, kak tol'ko vy nazhimayete pereklyuchatel'. Nazvaniye, tsena i opisaniye budut iz vashego obyavleniya.
 
 Vse eto mozhno izmenit' v lyuboy moment.
 
 ![Ekran Instagram v Oglasino posle podklyucheniya](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-instagram-connected.png)
+
+![Primer publikatsii na ekrane Instagram](https://raw.githubusercontent.com/memento-tech/oglasino-platform/refs/heads/main/assets/ru/app-instagram-example.png)
 
 ## Kak publikuyetsya obyavleniye
 
